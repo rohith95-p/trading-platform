@@ -1,6 +1,6 @@
 # Matrix historical replay and scheduled closures
 
-Replay the frozen Matrix-only XAUUSD M15 baseline in 2020, 2023 and 2024 on native Exness archive ticks. Report after-cost results and an independent guarded Atlas Access evaluation for each year. Use the existing lot-size, equity limits, exits and $1.30 profit-factor threshold.
+Replay the frozen Matrix-only XAUUSD M15 baseline in 2020, 2023 and 2024 on native Exness archive ticks. Report after-cost results and an independent guarded Atlas Access evaluation for each year. Use the existing lot-size, equity limits, exits and 1.30 profit-factor threshold.
 
 Evaluate one operational change on the same entry logic. The calendar guard blocks new positions on observed U.S. New Year, MLK Day, Presidents Day, Good Friday, Memorial Day, Juneteenth from 2022, Independence Day, Labor Day, Thanksgiving and the following day, and Christmas. It also blocks July 3, December 24, 26 and 31 when those dates are otherwise eligible. This is a conservative research schedule based on [CME's U.S. holidays](https://www.cmegroup.com/trading-hours.html) and [Exness shortened-session guidance](https://get.exness.help/hc/en-us/articles/17923046759836-Holiday-trading-hours). It uses calendar dates only and assumes no knowledge of future ticks or returns. The original daily flat rule and the broker stop remain in effect. Report unexpected quote gaps without treating them as safe.
 
