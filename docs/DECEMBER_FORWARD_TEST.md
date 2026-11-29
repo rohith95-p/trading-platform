@@ -25,7 +25,7 @@ The funded phase remains an independent replay because it needs a fresh $5,000 s
 
 ## Telegram
 
-The separate `UltraCoreDecemberTelegram` task reads the EA heartbeat and the pinned demo account's MT5 deal history. It reports confirmed entry and exit fills, evaluation status changes, and conditions that block or obscure trading. Status messages are quiet. Fills and trading issues use normal notifications. The amount per fill shows its own profit, commission, swap and fees. All message times are in IST. The task leaves order execution to the EA and reads the existing Telegram configuration without copying credentials.
+The separate `UltraCoreDecemberTelegram` task reads the EA heartbeat and the pinned demo account's MT5 deal history and positions. It reports confirmed entry and exit fills, evaluation status changes, and conditions that block or obscure trading. Status messages are quiet. Fills and trading issues use normal notifications. Entry alerts show the floating P&L snapshot when available. Exit alerts show the net amount booked for the position through the exit. All message times are in IST. The task leaves order execution to the EA and reads the existing Telegram configuration without copying credentials.
 
 Run `scripts/start_december_telegram.ps1 -ExpectedLogin <demo-login> -ExpectedServer <demo-server>` from the pinned checkout on the VPS while MT5 is open. The installer checks access to the existing chat. Check `logs/december/telegram-status.json` for the last poll and send errors. The notifier reports the actual evaluation launch while the EA is waiting for the market. The sent ledger in the same directory avoids re-alerting confirmed deals after a restart.
 

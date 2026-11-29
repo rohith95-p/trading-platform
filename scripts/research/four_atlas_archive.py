@@ -113,8 +113,8 @@ def _aggregate(minutes, step):
 
 
 def load_bars(year=2026):
-    if year not in (2025,2026):
-        raise ValueError('Approved years are 2025 and 2026')
+    if year not in (2020,2023,2024,2025,2026):
+        raise ValueError('Approved years are 2020, 2023, 2024, 2025 and 2026')
     last=10 if year==2026 else 12
     dates=[(year-1,m) for m in range(7,13)] + [(year,m) for m in range(1,last+1)]
     minutes=np.concatenate([_minutes(y,m) for y,m in dates])

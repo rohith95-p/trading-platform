@@ -581,17 +581,18 @@ def _execute_signal(signal, m15_rates, fetcher, risk, executor, session_mult, se
     dedup_set.add(dedup_key)
 
     if result is None:
-        # Vetoed, blocked or rejected: no order exists, so none is logged as one.
         _REFUSED["flag"] = True
+        reason = ("MT5 entry outcome needs reconciliation" if getattr(executor, "unreconciled_order", False) is True
+                  else "order not placed (veto/cap/broker reject)")
         trade_log.signal(signal.strategy_name, signal.direction_str, "blocked",
-                         "order not placed (veto/cap/broker reject)", candle=bar_time,
+                         reason, candle=bar_time,
                          session=session_name)
         return None
 
     trade_log.order(
         strategy=signal.strategy_name, direction=signal.direction_str,
         lots=getattr(result, "lots", lot_size),
-        price=price, sl=stops.sl, tp=stops.tp,
+        price=getattr(result, "price", price), sl=stops.sl, tp=stops.tp,
         retcode=getattr(result, "retcode", None),
         ticket=getattr(result, "order", None),
         atr=stops.atr, sl_atr_mult=sl_mult, tp_atr_mult=tp_mult,

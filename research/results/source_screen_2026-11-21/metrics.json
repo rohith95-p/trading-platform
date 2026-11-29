@@ -1,0 +1,43 @@
+{
+  "reports": [
+    {
+      "report": "2026_portfolio_mask5_NYIBscreen.htm",
+      "period": "M15 (2026.01.01 - 2026.11.01)",
+      "close_count": 75,
+      "wins": 29,
+      "expectancy_usd": 0.7141333333333336,
+      "net_usd": 53.56,
+      "pf": 1.0601324800718535,
+      "omega_per_close_zero_target": 1.0601324800718535,
+      "sortino_per_close_zero_target": 0.043508357203489466,
+      "realized_calmar": 0.4182879626811251,
+      "realized_recovery_factor": 0.34776962534900296,
+      "native_equity_dd": "3.71% (186.12)",
+      "drop_extremes": {
+        "net_pl": 53.56,
+        "drop_best_1": 10.57,
+        "drop_worst_1": 83.48,
+        "drop_best_3": -74.34,
+        "drop_worst_3": 143.02,
+        "drop_best_5": -157.88,
+        "drop_worst_5": 201.9,
+        "top3_share_of_gross_profit": 13.5
+      },
+      "monte_carlo_closed_trade_order": {
+        "median_max_dd": 211.43,
+        "p95_max_dd": 330.91,
+        "worst_max_dd": 539.2,
+        "median_final": 5053.56,
+        "p05_final": 5053.56,
+        "prob_50pct_drawdown": 0.0,
+        "prob_final_below_start": 0.0
+      },
+      "weekly_positive_mean_p": 0.4230399147899706,
+      "bonferroni_family_p": 0.4230399147899706,
+      "dsr_family_sensitivity": null
+    }
+  ],
+  "family_size": 1,
+  "expected_max_weekly_sharpe": null,
+  "scope": "Within supplied family and period only. Strategy variants overlap and years were previously explored. Study-wide trial Sharpe distribution unavailable. Closed-deal permutations do not simulate Atlas rules. Grid legs can be dependent. Native deal charges only."
+}

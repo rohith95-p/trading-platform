@@ -1,0 +1,2 @@
+atlas_at_entry,state,state_time,state_equity,atlas_max_dd_pct,scheduled_signals,trigger_mismatch,skipped_bars,spread_vetoes,news_vetoes,risk_vetoes,headroom_vetoes,order_rejects,fills_001,fills_002,structure_mode,structure_closes,time_closes,rule_closes,structure_stop_atr
+1,midnight_equity_unverified,1782079290,4725.92,8.613430755064833,21133,0,0,49,0,40,0,0,135,29,1,111,19,1,2.0

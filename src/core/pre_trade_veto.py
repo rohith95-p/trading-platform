@@ -254,9 +254,9 @@ class PreTradeVeto:
             if not news_filter.ENABLE_NEWS_FILTER:
                 return VetoDecision(allow=True, reason="News filter disabled", layer="NewsBlackout")
 
-            # Pass explicit now so the veto check and main loop check use the same instant.
+            # The order gate requires a verified calendar even if a display lookup fell back.
             now_ist = datetime.now(IST)
-            blocked, reason = news_filter.is_near_news_event(now=now_ist)
+            blocked, reason = news_filter.is_near_news_event(now=now_ist, strict=True)
             if blocked:
                 return VetoDecision(
                     allow=False,
@@ -268,8 +268,7 @@ class PreTradeVeto:
 
         except Exception as e:
             log.error(f"News filter check failed: {e}")
-            # Fail open (allow trading) if news filter breaks
-            return VetoDecision(allow=True, reason=f"News filter error: {e}", layer="NewsBlackout")
+            return VetoDecision(allow=False, reason="News filter unavailable", layer="NewsBlackout")
 
 
 # Singleton instance

@@ -68,6 +68,10 @@ pytestdebug.log
 *.ex5
 *.dll
 *.mq5
+!research/mt5_retained/CompressionVwapResearch.mq5
+!research/mt5_retained/EMAStackResearch.mq5
+!research/mt5_retained/GoldNYInitialBalance.mq5
+!research/mt5_retained/GoldTapeResearch.mq5
 terminal.ini
 terminal64.exe
 
@@ -107,3 +111,6 @@ research/results/stop_robustness_2026-11-01.json
 
 # Immutable local deployment/rollback artifacts (manifests stay with artifacts)
 /release_staging/
+
+# Local upstream checkout used for the source review
+/research/external_review_20261120/aurum/

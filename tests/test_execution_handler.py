@@ -7,9 +7,13 @@ These tests verify the fixes for known production issues:
 - Threshold scaling
 - Margin checks
 """
-import pytest
+from pathlib import Path
 from unittest.mock import Mock, patch, MagicMock
+
+import pytest
 from src.core.execution_handler import ExecutionHandler, FIXED_LOT_SIZE, MAX_TOTAL_VOLUME
+from src.core import ops
+from src.core.sizing_ladder import SizingLadder
 
 
 
@@ -55,55 +59,102 @@ class TestOrderRetryLogic:
             lot_size=0.01,
         )
 
-        # Verify tick was requested on retry attempts
-        assert mock_mt5.symbol_info_tick.call_count >= 1
+        assert result is not None
+        assert mock_mt5.symbol_info_tick.call_count == 2
+        assert mock_mt5.order_send.call_count == 2
+        assert mock_mt5.order_send.call_args_list[1].args[0]["price"] == 4300.5
 
-        # Verify second order_send used the refreshed price
-        if mock_mt5.order_send.call_count >= 2:
-            second_call_args = mock_mt5.order_send.call_args_list[1][0][0]
-            assert second_call_args['price'] == 4300.5, "Second attempt must use refreshed price"
-
+    @pytest.mark.parametrize("retcode", [None, 10008, 10010, 10012, 10031, 99999, ConnectionError])
     @patch('src.core.execution_handler.mt5')
-    def test_null_response_checks_for_fill(self, mock_mt5):
-        """
-        Null response handler: Must check if order filled despite null reply.
-
-        Reference: execution_handler.py (HIGH-6 comment)
-        """
+    def test_unresolved_outcome_blocks_future_submissions(self, mock_mt5, retcode):
         handler = ExecutionHandler()
-
-        # BUG-002 fix: provide real balance
         mock_mt5.account_info.return_value = Mock(balance=150.0)
         mock_mt5.TRADE_RETCODE_DONE = 10009
         mock_mt5.ORDER_TYPE_BUY = 0
-
-        # positions_get is called multiple times:
-        # 1. get_open_positions() L149 (for exposure checks)
-        # 2. can_open_new_position() / get_same_direction_count() calls
-        # 3. count_open_positions() = positions_before L238
-        # 4. count_open_positions() after sleep (fill check) L275
-        # Use side_effect for the first calls, with the last one showing a filled position.
-        filled_pos = Mock(ticket=12345, magic=7310)
-        # Positions are empty until the (null-reply) order_send has been attempted; after that the fill shows up.
-        mock_mt5.positions_get.side_effect = (
-            lambda *a, **k: [filled_pos] if mock_mt5.order_send.called else []
-        )
+        mock_mt5.positions_get.return_value = []
         mock_mt5.symbol_info_tick.return_value = Mock(ask=4300.0, bid=4299.5)
+        if retcode is ConnectionError:
+            mock_mt5.order_send.side_effect = retcode
+        else:
+            mock_mt5.order_send.return_value = None if retcode is None else Mock(retcode=retcode, order=12345)
+
+        args = (0, 4300., 4290., 4310., "TEST", 9999, .01)
+        assert handler.send_order(*args) is None
+        assert handler.unreconciled_order
+        assert ops.halt_status()["source"] == "mt5_order_outcome"
+        assert ExecutionHandler().send_order(*args) is None
+        assert mock_mt5.order_send.call_count == 1
+
+    @pytest.mark.parametrize("mode", ["halt", "measure_only"])
+    @patch('src.core.execution_handler.mt5')
+    def test_mode_change_during_backoff_blocks_retry(self, mock_mt5, mode, monkeypatch):
+        handler = ExecutionHandler()
+        mock_mt5.account_info.return_value = Mock(balance=150.)
+        mock_mt5.TRADE_RETCODE_DONE = 10009
+        mock_mt5.ORDER_TYPE_BUY = 0
+        mock_mt5.positions_get.return_value = []
+        mock_mt5.symbol_info_tick.return_value = Mock(ask=4300., bid=4299.5)
+        mock_mt5.order_send.return_value = Mock(retcode=10004, comment="Requote")
+
+        def suspend_entries(_):
+            if mode == "halt":
+                ops.set_halt("operator stopped entries", "operator", notify=False)
+            else:
+                monkeypatch.setenv("ULTRA_MEASURE_ONLY", "1")
+
+        with patch('src.core.execution_handler._time.sleep', side_effect=suspend_entries):
+            assert handler.send_order(0, 4300., 4290., 4310., "TEST", 9999, .01) is None
+        mock_mt5.order_send.assert_called_once()
+
+    @pytest.mark.parametrize("clearance", ["operator", "deleted", "write_failed"])
+    @patch('src.core.execution_handler.mt5')
+    def test_only_audited_clear_allows_same_handler_to_resume(self, mock_mt5, clearance):
+        handler = ExecutionHandler()
+        mock_mt5.account_info.return_value = Mock(balance=150.)
+        mock_mt5.TRADE_RETCODE_DONE = 10009
+        mock_mt5.ORDER_TYPE_BUY = 0
+        mock_mt5.positions_get.return_value = []
+        mock_mt5.symbol_info_tick.return_value = Mock(ask=4300., bid=4299.5)
+
         mock_mt5.order_send.return_value = None
+        args = (0, 4300., 4290., 4310., "TEST", 9999, .01)
+        if clearance == "write_failed":
+            with patch.object(ops.os, "replace", side_effect=OSError("write failed")):
+                assert handler.send_order(*args) is None
+        elif clearance == "operator":
+            def halt_during_submission(_):
+                ops.set_halt("halt during submission", "operator", notify=False)
 
-        result = handler.send_order(
-            signal=0,
-            price=4300.0,
-            sl=4290.0,
-            tp=4310.0,
-            strategy_name="TEST",
-            magic=9999,
-            lot_size=0.01,
-        )
+            mock_mt5.order_send.side_effect = halt_during_submission
+            assert handler.send_order(*args) is None
+            mock_mt5.order_send.side_effect = None
+            assert ops.halt_status()["previous_halt"]["source"] == "operator"
+            assert handler.send_order(*args) is None
+            assert ops.clear_halt("Checked orders, positions and deal history")
+        else:
+            assert handler.send_order(*args) is None
+            Path(ops.HALT_FILE).unlink()
 
-        # Must not retry if fill detected
-        assert mock_mt5.order_send.call_count == 1, "Should not retry after detecting fill"
+        assert ops.halt_status() is None
+        mock_mt5.order_send.return_value = Mock(retcode=10009, order=12345)
+        result = handler.send_order(*args)
+        if clearance == "operator":
+            assert result is not None and result.order == 12345
+            assert not handler.unreconciled_order
+            assert mock_mt5.order_send.call_count == 2
+        else:
+            assert result is None and handler.unreconciled_order
+            mock_mt5.order_send.assert_called_once()
 
+    @pytest.mark.parametrize("positions, tick", [(None, Mock(ask=4300., bid=4299.5)), ([], None)])
+    @patch('src.core.execution_handler.mt5')
+    def test_missing_broker_reads_block_entry(self, mock_mt5, positions, tick):
+        mock_mt5.account_info.return_value = Mock(balance=150.)
+        mock_mt5.positions_get.return_value = positions
+        mock_mt5.symbol_info_tick.return_value = tick
+        mock_mt5.ORDER_TYPE_BUY = 0
+        assert ExecutionHandler().send_order(0, 4300., 4290., 4310., "TEST", 9999, .01) is None
+        mock_mt5.order_send.assert_not_called()
 
 
 class TestExposureLimits:
@@ -240,20 +291,28 @@ class TestThresholdScaling:
         )
 
 
-class TestMarginEnforcement:
-    """Tests for margin requirement checks."""
+@patch('src.core.execution_handler.mt5')
+def test_definitive_broker_rejection_is_not_repeated(mock_mt5):
+    mock_mt5.account_info.return_value = Mock(balance=150.)
+    mock_mt5.positions_get.return_value = []
+    mock_mt5.symbol_info_tick.return_value = Mock(ask=4300., bid=4299.5)
+    mock_mt5.ORDER_TYPE_BUY = 0
+    mock_mt5.order_send.return_value = Mock(retcode=10019, comment="not enough money")
+    assert ExecutionHandler().send_order(0, 4300., 4290., 4310., "TEST", 9999, .01) is None
+    assert ops.halt_status() is None
+    assert mock_mt5.order_send.call_count == 1
 
-    @patch('src.core.execution_handler.mt5')
-    def test_checks_margin_before_order(self, mock_mt5):
-        """
-        Must verify sufficient free margin before sending order.
 
-        Current implementation checks via _margin_allows in engine,
-        but execution_handler should also verify.
-        """
-        # This is a placeholder for when margin checks are added to execution_handler
-        # Currently margin enforcement is in the backtesting engine only
-        pass
+@pytest.mark.parametrize("balance", [float("inf"), float("nan")])
+def test_sizing_rejects_nonfinite_account_balance(balance):
+    with pytest.raises(ValueError, match="finite"):
+        SizingLadder.get_sizing(balance)
+    assert not SizingLadder.is_safe_to_trade(balance)
+
+
+def test_gold_stop_risk_includes_contract_size():
+    assert SizingLadder.get_risk_pct(5000., .02, 10.) == .004
+    assert SizingLadder.get_risk_pct(5000., .02, 10., contract_size=10.) == .0004
 
 
 if __name__ == "__main__":

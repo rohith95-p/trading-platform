@@ -43,6 +43,8 @@ py -3.11 -m venv venv
 
 GitHub CI runs the Python suite and checks recorded research provenance. Native MT5 reproduction requires a dedicated Windows demo tester and the archived bid/ask data. [CI workflow](https://github.com/rohith95-p/trading-platform/actions/workflows/ci.yml) · [Quote archive documentation](research/xauusd_archive/README.md) · [Atlas rule verification](docs/ATLAS_RULES_VERIFICATION.md)
 
+The November 22 audit records subsystem ratings, local corrections, and the evidence still required for funded use. [Project audit and completion](docs/PROJECT_AUDIT_2026-11-22.md)
+
 ## VPS staging
 
 The November 21–December 15, 2026 forward test uses a separate Git checkout on the existing Windows VPS. The native EA runs the Atlas evaluation on a pinned MT5 demo account. The observer records quotes to reconcile fills and replay funding. [Forward test data, validation, and payout plan](docs/DECEMBER_FORWARD_TEST.md) · [Existing VPS layout](docs/VPS_WINDOWS_SETUP.md)
