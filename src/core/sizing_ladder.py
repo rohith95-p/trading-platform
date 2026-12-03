@@ -5,6 +5,7 @@ Implements the ladder from REAL_MONEY_READINESS.md Part II.2.
 """
 
 from typing import Tuple
+import math
 
 
 class SizingLadder:
@@ -19,6 +20,8 @@ class SizingLadder:
     @classmethod
     def get_sizing(cls, balance: float) -> Tuple[float, int, float]:
         """(lots_per_order, max_concurrent_positions, max_total_exposure)."""
+        if not math.isfinite(balance):
+            raise ValueError("Account balance must be finite")
         if balance < cls.POSITION_FLOOR:
             raise ValueError(
                 f"Balance ${balance:.2f} below position floor ${cls.POSITION_FLOOR:.2f}. "
@@ -29,25 +32,20 @@ class SizingLadder:
         return (lots, max_pos, max_vol)
     
     @classmethod
-    def get_risk_pct(cls, balance: float, lots: float, stop_distance_usd: float) -> float:
+    def get_risk_pct(cls, balance: float, lots: float, stop_distance_usd: float,
+                     *, contract_size: float = 100.0) -> float:
+        """Estimate the balance fraction at risk before costs on a USD gold contract.
+
+        The stop distance is the USD price move per ounce. The default contract
+        is the 100 oz per lot verified for the Exness XAUUSDm demo.
         """
-        Calculate actual risk percentage for given position.
-        
-        Args:
-            balance: Account balance
-            lots: Position size in lots
-            stop_distance_usd: Stop loss distance in USD (not pips)
-            
-        Returns:
-            Risk as percentage of balance (e.g., 0.05 for 5%)
-        """
-        risk_usd = lots * stop_distance_usd
+        risk_usd = lots * contract_size * stop_distance_usd
         return risk_usd / balance if balance > 0 else 0.0
     
     @classmethod
     def is_safe_to_trade(cls, balance: float) -> bool:
         """Check if balance is above position floor."""
-        return balance >= cls.POSITION_FLOOR
+        return math.isfinite(balance) and balance >= cls.POSITION_FLOOR
     
     @classmethod
     def format_sizing_table(cls) -> str:
@@ -82,6 +80,8 @@ def should_halt_trading(balance: float) -> Tuple[bool, str]:
     Returns:
         (should_halt, reason)
     """
+    if not math.isfinite(balance):
+        return True, "Account balance must be finite"
     if balance < SizingLadder.POSITION_FLOOR:
         return (
             True,

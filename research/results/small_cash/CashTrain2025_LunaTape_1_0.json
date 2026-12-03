@@ -1,0 +1,19 @@
+{
+  "metrics": {
+    "Period": "M15 (2025.01.01 - 2026.01.01)",
+    "Leverage": "1:100",
+    "History Quality": "100% real ticks",
+    "Ticks": "76283540",
+    "Total Net Profit": "-0.26",
+    "Gross Profit": "7.99",
+    "Equity Drawdown Maximal": "4.61 (4.49%)",
+    "Gross Loss": "-8.25",
+    "Equity Drawdown Relative": "4.49% (4.61)",
+    "Profit Factor": "0.97",
+    "Total Trades": "13",
+    "Profit Trades (% of total)": "4 (30.77%)"
+  },
+  "peak_open": 1,
+  "max_lots": 0.01,
+  "end_open": 0
+}

@@ -37,6 +37,16 @@ def test_unreadable_expiry_fails_closed():
     assert ops.halt_status() is not None
 
 
+def test_permanent_halt_supersedes_a_timed_stop():
+    ops.set_halt("daily", "atlas_rule_engine", notify=False,
+                 expires_utc=datetime.now(UTC) + timedelta(hours=1))
+    ops.set_halt("broker response unknown", "mt5_order_outcome", notify=False)
+    current = ops.halt_status()
+    assert current["source"] == "mt5_order_outcome"
+    assert "expires_utc" not in current
+    assert current["previous_halt"]["reason"] == "daily"
+
+
 @pytest.mark.parametrize("reasons, daily", [
     (["daily_loss_hard:0.97>=0.8"], True),
     (["daily_loss_hard:0.97>=0.8", "protector_soft:51.00>=50.00"], True),     # soft extras don't count

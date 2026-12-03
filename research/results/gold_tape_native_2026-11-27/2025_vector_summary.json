@@ -1,0 +1,34 @@
+{
+  "new_york_reversal": {
+    "raw_candidates": 66,
+    "longs": 27,
+    "shorts": 39,
+    "initial_002_size_fits": 60,
+    "only_001_size_fits": 6,
+    "minimum_size_exceeds_cap": 0
+  },
+  "impulse_retest": {
+    "raw_candidates": 32,
+    "longs": 14,
+    "shorts": 18,
+    "initial_002_size_fits": 29,
+    "only_001_size_fits": 3,
+    "minimum_size_exceeds_cap": 0
+  },
+  "confirmed_swing_sweep": {
+    "raw_candidates": 1612,
+    "longs": 789,
+    "shorts": 823,
+    "initial_002_size_fits": 1520,
+    "only_001_size_fits": 81,
+    "minimum_size_exceeds_cap": 11
+  },
+  "filtered_swing_sweep": {
+    "raw_candidates": 562,
+    "longs": 341,
+    "shorts": 221,
+    "initial_002_size_fits": 523,
+    "only_001_size_fits": 37,
+    "minimum_size_exceeds_cap": 2
+  }
+}

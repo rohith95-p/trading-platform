@@ -1,0 +1,158 @@
+{
+  "trades": 211,
+  "wins": 91,
+  "win_rate_pct": 43.127962085308056,
+  "net": 328.95849999998507,
+  "pf": 1.275790503561401,
+  "gross_profit": 1521.742499999995,
+  "gross_loss": 1192.78400000001,
+  "average_win": 16.722445054945002,
+  "average_loss": -9.93986666666675,
+  "expectancy": 1.5590450236966116,
+  "worst_trade": -23.732000000000117,
+  "net_without_best": 283.9794999999858,
+  "sortino": 0.1907953651695683,
+  "name": "RetainedStructureResearch_2025_portfolio_funded_combined_mask5_phase_split_ClosedSleeveSwitchJan",
+  "phase": "funded",
+  "start": "2025-01-01T00:00:00+00:00",
+  "end_exclusive": "2026-01-01T00:00:00+00:00",
+  "unrestricted": {
+    "status": "active",
+    "time": null,
+    "entries": 211,
+    "closes": 211,
+    "balance": 5328.958499999979,
+    "equity": 5328.958499999979,
+    "minimum_equity": 4961.531999999999,
+    "first_trade": "2025-01-06T12:15:00.134000+00:00",
+    "payout_anchor": 5000.0,
+    "next_payout_window": null,
+    "max_equity_drawdown_usd": 149.98200000000452,
+    "max_equity_drawdown_pct": 2.7658134306869857,
+    "max_floating_loss": 23.712000000000444,
+    "max_used_margin_to_equity": 0.008377142320332744,
+    "overnight_resets": 1,
+    "peak_equity": 5422.708499999991,
+    "rule_events": [],
+    "protector_strikes": 0,
+    "qualifying_days": 11,
+    "deductions": 0.0,
+    "modeled_payouts": [],
+    "modeled_cash_received": 0.0
+  },
+  "atlas": {
+    "status": "active",
+    "time": null,
+    "entries": 211,
+    "closes": 211,
+    "balance": 5159.416499999979,
+    "equity": 5159.416499999979,
+    "minimum_equity": 4944.884999999998,
+    "first_trade": "2025-01-06T12:15:00.134000+00:00",
+    "payout_anchor": 5088.831999999995,
+    "next_payout_window": "2025-07-24T12:30:34.937000+00:00",
+    "max_equity_drawdown_usd": 149.98200000000452,
+    "max_equity_drawdown_pct": 2.846483530404895,
+    "max_floating_loss": 23.711999999999534,
+    "max_used_margin_to_equity": 0.017268313026424086,
+    "overnight_resets": 1,
+    "peak_equity": 5269.027499999991,
+    "rule_events": [
+      {
+        "time": "2025-02-07T13:31:52.570000+00:00",
+        "event": "profit_deduction",
+        "amount": 7.403000000000102,
+        "ticket": 40
+      },
+      {
+        "time": "2025-04-10T12:30:01.335000+00:00",
+        "event": "profit_deduction",
+        "amount": 21.073999999999923,
+        "ticket": 98
+      },
+      {
+        "time": "2025-09-05T12:30:02.225000+00:00",
+        "event": "profit_deduction",
+        "amount": 14.084000000000142,
+        "ticket": 276
+      },
+      {
+        "time": "2025-12-16T13:31:28.085000+00:00",
+        "event": "profit_deduction",
+        "amount": 15.860999999999729,
+        "ticket": 416
+      }
+    ],
+    "protector_strikes": 0,
+    "qualifying_days": 7,
+    "deductions": 58.42199999999989,
+    "modeled_payouts": [
+      {
+        "time": "2025-07-17T12:30:34.937000+00:00",
+        "gross": 111.12,
+        "modeled_cash": 100.0
+      }
+    ],
+    "modeled_cash_received": 100.0
+  },
+  "news_coverage": "Selected USD releases only; historical Atlas all-currency restrictions unverified.",
+  "payout_assumption": "Request USD 100 cash while flat, normal 90% split (50% after first Protector), immediate settlement and verified KYC assumed; no real payments.",
+  "native_net": 343.15,
+  "selection": {
+    "decisions": 794,
+    "unexpected_retained_signals": 0,
+    "retained_candidates": 117,
+    "model_vetoes": 12,
+    "new_candidates_chosen": 136,
+    "new_fills": 125
+  },
+  "next_funded_start": null,
+  "payout_schedule": "Optional Access weekly add-on scenario, first 14 days and then every 7.",
+  "by_strategy": {
+    "ASIAN_RANGE_FILTERED_V6": {
+      "trades": 41,
+      "wins": 23,
+      "win_rate_pct": 56.09756097560976,
+      "net": 178.4394999999976,
+      "pf": 1.8036620682510958,
+      "gross_profit": 400.4725000000001,
+      "gross_loss": 222.03300000000252,
+      "average_win": 17.41184782608696,
+      "average_loss": -12.335166666666806,
+      "expectancy": 4.35218292682921,
+      "worst_trade": -23.424000000000124,
+      "net_without_best": 140.7964999999977,
+      "sortino": 0.5013873282690314
+    },
+    "LONDON_MOMENTUM_TIGHT_V6": {
+      "trades": 45,
+      "wins": 15,
+      "win_rate_pct": 33.33333333333333,
+      "net": 33.31099999999587,
+      "pf": 1.1277227988512402,
+      "gross_profit": 294.1179999999996,
+      "gross_loss": 260.8070000000037,
+      "average_win": 19.60786666666664,
+      "average_loss": -8.69356666666679,
+      "expectancy": 0.7402444444443527,
+      "worst_trade": -18.214999999999836,
+      "net_without_best": -11.517000000004415,
+      "sortino": 0.09750266387830976
+    },
+    "STRUCTURE_BREAK_RETEST": {
+      "trades": 125,
+      "wins": 53,
+      "win_rate_pct": 42.4,
+      "net": 117.20799999999153,
+      "pf": 1.165094711695558,
+      "gross_profit": 827.1519999999958,
+      "gross_loss": 709.944000000004,
+      "average_win": 15.606641509433883,
+      "average_loss": -9.86033333333339,
+      "expectancy": 0.9376639999999322,
+      "worst_trade": -23.732000000000117,
+      "net_without_best": 72.22899999999231,
+      "sortino": 0.11434599817993116
+    }
+  }
+}

@@ -5,6 +5,7 @@ import argparse
 import csv
 from datetime import datetime, timezone
 import json
+import math
 from pathlib import Path
 import time
 
@@ -13,7 +14,7 @@ from dotenv import load_dotenv
 
 from scripts.december_observer import END, START, SYMBOL
 from scripts.demo_preflight import ReadOnlyTerminal
-from src.core.alerts import Alert, CRITICAL, INFO, TRADE, WARN, ist_stamp, notify_telegram, telegram_chat_accessible
+from src.core.alerts import Alert, CRITICAL, INFO, IST, TRADE, WARN, ist_stamp, notify_telegram, telegram_chat_accessible
 
 
 STRATEGIES = {7320: "Asian Range Filtered", 7324: "London Momentum Tight"}
@@ -62,7 +63,9 @@ def read_ea_status(terminal, now):
         lines = path.read_text(encoding="ascii").splitlines()
         stamp, state, balance, peak, anchor, count, *rest = next(csv.reader(lines))
         wrote_at = datetime.strptime(stamp, "%Y.%m.%d %H:%M:%S").replace(tzinfo=timezone.utc)
-        if state in STATES and -5 <= (now - wrote_at).total_seconds() <= 120:
+        if (state in STATES and -5 <= (now - wrote_at).total_seconds() <= 120
+                and all(math.isfinite(float(value)) for value in (balance, peak, anchor))
+                and int(count) >= 0 and (not rest or len(rest) == 1 and int(rest[0]) >= 0)):
             return state, (balance, peak, anchor, count, *rest)
     except (OSError, ValueError, StopIteration):
         pass
@@ -73,7 +76,18 @@ def read_attempt_events(terminal):
     path = Path(terminal.commondata_path) / "Files" / ATTEMPT_EVENTS
     try:
         with path.open(encoding="ascii", newline="") as stream:
-            return [row for row in csv.reader(stream) if len(row) == 8]
+            rows = []
+            for row in csv.reader(stream):
+                try:
+                    stamp, number, event, balance, equity, floor, count, started = row
+                    if (START <= int(started) <= int(stamp) < END and int(number) > 0 and int(count) >= 0
+                            and (event in BREACHES or event in {"started", "retry_started"})
+                            and all(math.isfinite(float(value)) for value in (balance, equity, floor))):
+                        rows.append(row)
+                except ValueError:
+                    # A concurrent append may have exposed a partial final row.
+                    continue
+            return rows
     except (OSError, UnicodeError):
         return []
 
@@ -101,13 +115,32 @@ def snapshot(api, now, login, server):
     return state, stats, deals or [], read_attempt_events(terminal)
 
 
-def fill_alert(strategy, side, action, lots, price, cash, detail):
-    return Alert(f"XAUUSD demo · {action}",
-                 (f"XAUUSD · {strategy}", f"{side} position · {lots:.2f} lots · fill {price:.3f}",
-                  f"Cash impact of this fill {cash:+.2f} USD", detail), TRADE)
+def trade_stamp(when):
+    return when.astimezone(IST).strftime("%d %b %Y %H:%M:%S IST")
 
 
-def fill_messages(deals):
+def atlas_fill_status(state):
+    if state == "active":
+        return "Atlas demo check at poll: Active, no monitored breach reported"
+    if state in BREACHES:
+        return f"Atlas demo check at poll: Breached — {BREACHES[state]}"
+    if state == "evaluation_passed":
+        return "Atlas demo check at poll: Evaluation passed"
+    detail = STATES[state][1] if state in STATES else "Status unavailable"
+    return f"Atlas demo check at poll: {detail}"
+
+
+def fill_alert(strategy, side, lots, price, entry_time, pnl, state, exit_time=None):
+    action = "Entry filled" if exit_time is None else "Exit filled"
+    lines = [f"Strategy: {strategy}", f"Direction: {side}", f"Fill size: {lots:.2f} lots",
+             f"Fill price: {price:.3f}", f"Entry time: {entry_time}"]
+    if exit_time is not None:
+        lines.append(f"Exit time: {exit_time}")
+    lines.extend((pnl, atlas_fill_status(state)))
+    return Alert(f"XAUUSD demo · {action}", lines, TRADE)
+
+
+def fill_messages(deals, *, state=None, positions=None, checked_at=None):
     """Include only positions opened by the two December strategies."""
     ordered = sorted(
         (d for d in deals if d.symbol == SYMBOL and d.time_msc >= START * 1000 and d.type in (0, 1)),
@@ -115,6 +148,8 @@ def fill_messages(deals):
     )
     entries = {d.position_id: d for d in reversed(ordered)
                if d.entry == 0 and d.magic in STRATEGIES and d.time_msc < END * 1000}
+    open_by_id = {p.identifier: p for p in positions or ()}
+    booked_by_id = {}
     for d in ordered:
         entry = entries.get(d.position_id)
         if entry is None or d.entry not in (0, 1, 3):
@@ -122,11 +157,25 @@ def fill_messages(deals):
         if d.entry == 0 and d.magic != entry.magic:
             continue
         side = "Buy" if entry.type == 0 else "Sell"
-        action = "Entry filled" if d.entry == 0 else "Exit filled"
         cash = d.profit + d.commission + d.swap + d.fee
-        stamp = ist_stamp(datetime.fromtimestamp(d.time_msc / 1000, tz=timezone.utc))
-        yield str(d.ticket), fill_alert(STRATEGIES[entry.magic], side, action, d.volume,
-                                        d.price, cash, f"{stamp} · MT5 deal #{d.ticket}")
+        booked = booked_by_id.get(d.position_id, 0.0) + cash
+        booked_by_id[d.position_id] = booked
+        entry_time = trade_stamp(datetime.fromtimestamp(entry.time_msc / 1000, tz=timezone.utc))
+        exit_time = None
+        if d.entry == 0:
+            opened = open_by_id.get(d.position_id)
+            floating = opened.profit + opened.swap if opened is not None else None
+            if floating is not None and math.isfinite(floating) and checked_at is not None:
+                pnl = f"Floating P&L at {trade_stamp(checked_at)}: ${floating:+.2f}"
+            elif positions is not None and opened is None:
+                pnl = "Floating P&L: Position was already closed when checked"
+            else:
+                pnl = "Floating P&L: Unavailable"
+        else:
+            exit_time = trade_stamp(datetime.fromtimestamp(d.time_msc / 1000, tz=timezone.utc))
+            pnl = f"Net booked trade P&L through this exit: ${booked:+.2f}"
+        yield str(d.ticket), fill_alert(STRATEGIES[entry.magic], side, d.volume, d.price,
+                                        entry_time, pnl, state, exit_time)
 
 
 def status_alert(state, stats, now):
@@ -136,8 +185,9 @@ def status_alert(state, stats, now):
         balance, peak, anchor, count, *attempt = stats
         if attempt:
             lines.append(f"Evaluation attempt #{attempt[0]}")
-        lines.extend((f"Virtual balance ${balance} · target $5,150.00",
-                      f"Equity peak ${peak} · UTC daily anchor ${anchor} · open positions {count}"))
+        lines.extend((f"Virtual balance: ${balance}", "Evaluation target: $5,150.00",
+                      f"Equity peak: ${peak}", f"UTC daily anchor: ${anchor}",
+                      f"Open positions: {count}"))
     if state == "evaluation_passed":
         lines.append("Funded and payout checks are separate.")
     if state == "awaiting_market":
@@ -152,29 +202,30 @@ def attempt_alert(row):
     date = ist_stamp(datetime.fromtimestamp(int(stamp), timezone.utc))
     if event == "retry_started":
         return Alert("XAUUSD demo · Fresh evaluation started",
-                     (f"Attempt #{number} · virtual balance ${balance} · target $5,150.00",
-                      "Previous breach remains recorded. Demo positions and pending orders are clear.",
-                      date), TRADE)
+                     (f"Attempt: {number}", f"Virtual balance: ${balance}", "Target: $5,150.00",
+                      "Account: Flat and verified", f"Started: {date}"), TRADE)
     if event in BREACHES:
-        lines = [f"Attempt #{number} failed · {BREACHES[event]}",
-                 f"Balance ${balance} · equity ${equity} · open positions {count}", date]
+        lines = [f"Rule breached: {BREACHES[event]}", f"Attempt: {number}", f"Time: {date}",
+                 f"Balance: ${balance}", f"Equity: ${equity}", f"Open positions: {count}"]
         if float(floor) > 0:
-            lines.insert(2, f"Equity floor ${floor}")
+            lines.append(f"Equity floor: ${floor}")
         lines.append("New entries stopped. A fresh attempt starts when the demo is flat and verified, within the test window.")
         return Alert("XAUUSD demo · Evaluation account breached", lines, CRITICAL)
     return None
 
 
 def format_samples(now):
-    stamp = ist_stamp(now)
+    stamp = trade_stamp(now)
     stats = ("5000.00", "5000.00", "5000.00", "0", "1")
     events = [
         (str(int(now.timestamp())), "1", "daily_loss_breach", "4780.00", "4740.00", "4750.00", "1", "0"),
         (str(int(now.timestamp())), "2", "retry_started", "5000.00", "5000.00", "0.00", "0", "0"),
     ]
     samples = [status_alert("awaiting_market", stats, now),
-               fill_alert("Asian Range Filtered", "Buy", "Entry filled", .02, 3540.250, -.10, stamp),
-               fill_alert("Asian Range Filtered", "Buy", "Exit filled", .02, 3552.250, 23.90, stamp),
+               fill_alert("Asian Range Filtered", "Buy", .02, 3540.250, stamp,
+                          f"Floating P&L at {stamp}: $+3.25", "active"),
+               fill_alert("Asian Range Filtered", "Buy", .02, 3552.250, stamp,
+                          "Net booked trade P&L through this exit: $+23.80", "active", exit_time=stamp),
                *(attempt_alert(row) for row in events),
                status_alert("evaluation_passed", ("5150.00", "5150.00", "5000.00", "0", "2"), now),
                status_alert("trade_permission_disabled", None, now),
@@ -186,11 +237,14 @@ def format_samples(now):
                  ("Sample values. No trade, breach or reset occurred.", "", *lines), TRADE)
 
 
-def report(state, stats, deals, now, ledger, ledger_path, send=notify_telegram, events=()):
+def report(state, stats, deals, now, ledger, ledger_path, send=notify_telegram, events=(), *, positions=None):
     if now.timestamp() < START:
         return True
     logged = ledger.setdefault("attempt_events", [])
+    observed_attempt = int(stats[4]) if stats and len(stats) == 5 else 0
     for row in events:
+        if row[2] == "retry_started" and int(row[1]) > observed_attempt:
+            continue
         key = ":".join(row[:3])
         message = attempt_alert(row)
         if message is None or key in logged:
@@ -199,7 +253,7 @@ def report(state, stats, deals, now, ledger, ledger_path, send=notify_telegram, 
             return False
         logged.append(key)
         write_json(ledger_path, ledger)
-    for ticket, message in fill_messages(deals):
+    for ticket, message in fill_messages(deals, state=state, positions=positions, checked_at=now):
         if ticket in ledger["fills"]:
             continue
         if not send(message):
@@ -252,16 +306,19 @@ def main():
     try:
         while True:
             now = datetime.now(timezone.utc)
+            positions = None
             running = any(proc.info["exe"] and Path(proc.info["exe"]) == app
                           for proc in psutil.process_iter(["exe"], ad_value=""))
             if running and api.initialize(str(app), timeout=5000):
                 try:
                     state, stats, deals, events = snapshot(api, now, args.expected_login, args.expected_server)
+                    if deals:
+                        positions = api.positions_get()
                 finally:
                     api.shutdown()
             else:
                 state, stats, deals, events = "terminal_unavailable", None, [], []
-            healthy = report(state, stats, deals, now, ledger, ledger_path, events=events)
+            healthy = report(state, stats, deals, now, ledger, ledger_path, events=events, positions=positions)
             write_json(status_path, {"timestamp": now.isoformat(), "ea_state": state,
                                     "last_alert": ledger["state"], "fills_reported": len(ledger["fills"]),
                                     "send_failed": not healthy})

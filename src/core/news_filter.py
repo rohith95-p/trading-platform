@@ -89,7 +89,7 @@ TIER1_EVENTS: Dict[str, List[dict]] = {
 _calendar_cache: Optional[Dict[str, List[dict]]] = None
 
 
-def _load_calendar() -> Dict[str, List[dict]]:
+def _load_calendar(*, strict: bool = False) -> Dict[str, List[dict]]:
     """Merge hardcoded events with any operator-supplied override JSON."""
     global _calendar_cache
     if _calendar_cache is not None:
@@ -98,18 +98,37 @@ def _load_calendar() -> Dict[str, List[dict]]:
     merged: Dict[str, List[dict]] = {k: list(v) for k, v in TIER1_EVENTS.items()}
 
     try:
-        if os.path.exists(NEWS_CALENDAR_PATH):
+        try:
             with open(NEWS_CALENDAR_PATH, "r", encoding="utf-8") as fh:
-                overrides: Dict[str, List[dict]] = json.load(fh)
-            for date_str, events in overrides.items():
-                existing = {e["utc_time"] for e in merged.get(date_str, [])}
-                merged.setdefault(date_str, [])
-                for ev in events:
-                    if ev.get("utc_time") not in existing:
-                        merged[date_str].append(ev)
+                overrides = json.load(fh)
+        except FileNotFoundError:
+            overrides = {}
+        if not isinstance(overrides, dict):
+            raise ValueError("news calendar override must map dates to event lists")
+        for date_str, events in overrides.items():
+            if datetime.strptime(date_str, "%Y-%m-%d").date().isoformat() != date_str:
+                raise ValueError(f"news calendar requires YYYY-MM-DD dates: {date_str}")
+            if not isinstance(events, list):
+                raise ValueError(f"news calendar events for {date_str} must be a list")
+            for event in events:
+                if not isinstance(event, dict) or not isinstance(event.get("name"), str) or not event["name"].strip():
+                    raise ValueError(f"news calendar has an unnamed event on {date_str}")
+                event_time = event.get("utc_time")
+                if not isinstance(event_time, str):
+                    raise ValueError(f"news calendar has a missing UTC time on {date_str}")
+                parsed = datetime.strptime(event_time, "%H:%M")
+                if parsed.strftime("%H:%M") != event_time:
+                    raise ValueError(f"news calendar requires HH:MM times on {date_str}")
+        for date_str, events in overrides.items():
+            existing = {event["utc_time"] for event in merged.get(date_str, [])}
+            merged.setdefault(date_str, []).extend(event for event in events if event["utc_time"] not in existing)
+        if overrides:
             log.info(f"news_filter: loaded {len(overrides)} override day(s) from {NEWS_CALENDAR_PATH}")
-    except (OSError, json.JSONDecodeError, KeyError) as e:
+    except (OSError, ValueError) as e:
+        if strict:
+            raise
         log.warning(f"news_filter: override load failed ({e}) -- using hardcoded calendar only")
+        return merged
 
     _calendar_cache = merged
     return _calendar_cache
@@ -121,19 +140,19 @@ def invalidate_cache() -> None:
     _calendar_cache = None
 
 
-def is_near_news_event(now: Optional[datetime] = None) -> Tuple[bool, str]:
+def is_near_news_event(now: Optional[datetime] = None, *, strict: bool = False) -> Tuple[bool, str]:
     """Returns (blocked, reason) for the current moment.
 
     Checks if NOW is within NEWS_BLACKOUT_MINUTES of any tier-1 event.
     If ENABLE_NEWS_FILTER is False, always returns (False, '').
-    On any error, returns (False, '') -- the failure mode is permissive.
+    In strict mode, calendar errors propagate to the caller for an entry veto.
     """
     if not ENABLE_NEWS_FILTER:
         return False, ""
 
     try:
         now = (now or datetime.now(IST)).astimezone(UTC)
-        calendar = _load_calendar()
+        calendar = _load_calendar(strict=strict)
         yesterday_str = (now - timedelta(days=1)).strftime("%Y-%m-%d")
         today_str = now.strftime("%Y-%m-%d")
         tomorrow_str = (now + timedelta(days=1)).strftime("%Y-%m-%d")
@@ -156,9 +175,13 @@ def is_near_news_event(now: Optional[datetime] = None) -> Tuple[bool, str]:
                             f"({delta_min:.0f} min {direction}, ±{NEWS_BLACKOUT_MINUTES} min window)"
                         )
                 except (KeyError, ValueError):
+                    if strict:
+                        raise
                     continue  # malformed event entry -- skip
 
     except Exception as e:
+        if strict:
+            raise
         log.warning(f"news_filter: check failed ({e}) -- not blocking")
 
     return False, ""

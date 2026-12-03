@@ -1,0 +1,70 @@
+{
+  "metrics": {
+    "Period": "M15 (2025.01.01 - 2025.01.15)",
+    "Leverage": "1:100",
+    "History Quality": "100% real ticks",
+    "Ticks": "1710973",
+    "Total Net Profit": "0.10",
+    "Gross Profit": "2.01",
+    "Equity Drawdown Maximal": "2.58 (2.51%)",
+    "Gross Loss": "-1.91",
+    "Equity Drawdown Relative": "2.51% (2.58)",
+    "Profit Factor": "1.05",
+    "Total Trades": "2",
+    "Profit Trades (% of total)": "1 (50.00%)"
+  },
+  "deals": [
+    {
+      "ts": 1736149500.0,
+      "order": 2,
+      "side": "buy",
+      "action": "in",
+      "volume": 0.01,
+      "price": 2625.903,
+      "fee": 0.0,
+      "swap": 0.0,
+      "profit": 0.0,
+      "balance": 100.0,
+      "symbol": "XAUUSDm.L48"
+    },
+    {
+      "ts": 1736150667.0,
+      "order": 3,
+      "side": "sell",
+      "action": "out",
+      "volume": 0.01,
+      "price": 2627.907,
+      "fee": 0.0,
+      "swap": 0.0,
+      "profit": 2.01,
+      "balance": 102.01,
+      "symbol": "XAUUSDm.L48"
+    },
+    {
+      "ts": 1736163000.0,
+      "order": 4,
+      "side": "sell",
+      "action": "in",
+      "volume": 0.01,
+      "price": 2644.883,
+      "fee": 0.0,
+      "swap": 0.0,
+      "profit": 0.0,
+      "balance": 102.01,
+      "symbol": "XAUUSDm.L48"
+    },
+    {
+      "ts": 1736163180.0,
+      "order": 5,
+      "side": "buy",
+      "action": "out",
+      "volume": 0.01,
+      "price": 2646.792,
+      "fee": 0.0,
+      "swap": 0.0,
+      "profit": -1.91,
+      "balance": 100.1,
+      "symbol": "XAUUSDm.L48"
+    }
+  ]
+}

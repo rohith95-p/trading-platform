@@ -1,14 +1,15 @@
-"""EMAStack -- research candidate, NOT approved for live trading.
+"""EMAStack -- retired after the November 2026 native MT5 evaluation.
 
-Status: RESEARCH ONLY. Not imported by `main_loop` and must not be until it has
-cleared the remaining gates in docs/research/RESEARCH_LEDGER.md.
+Retained here for historical reproducibility. All three frozen stop variants
+missed the 1.30 after-cost PF gate in both 2025 and January–October 2026.
+See research/registry/PREREG_EMAStackNative_2026-11-27.md for the test settings.
 
 The setup is a trend *state*, not a trend *event*: it takes a position whenever
 the EMA ribbon is ordered and price is on the correct side of the fast EMA. It
 carries no breakout trigger, no volume filter and no oscillator band, because
 the screen found those filters subtract from this signal rather than add to it.
 
-Why it is here at all: across 108 screened candidates it was the only base setup
+What motivated the original screen: across 108 candidates it was the only base setup
 that beat a session- and direction-matched random control across every session
 and exit geometry tested, stayed positive across all 45 parameter perturbations,
 and was profitable on the short side as well as the long -- which rules out the

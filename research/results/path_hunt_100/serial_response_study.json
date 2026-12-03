@@ -1,0 +1,80 @@
+{
+  "screen_2024": {
+    "SerialResponse": {
+      "trades": 215,
+      "net": -75.38999999999922,
+      "positive_months": 4,
+      "months": 12,
+      "median": -4.998999999999631
+    },
+    "ContractingSteps": {
+      "trades": 225,
+      "net": -39.18899999999866,
+      "positive_months": 5,
+      "months": 12,
+      "median": -7.201000000000337
+    },
+    "InefficientCountermove": {
+      "trades": 70,
+      "net": 52.89999999999861,
+      "positive_months": 9,
+      "months": 12,
+      "median": 4.402499999999691
+    }
+  },
+  "selected": "InefficientCountermove",
+  "runs": {
+    "2025_NewInefficientCountermoveSolo": {
+      "evaluation": "active",
+      "funded": null
+    },
+    "2025_NewInefficientCountermoveMixed": {
+      "evaluation": "passed",
+      "funded": {
+        "start": "2025-05-15T00:00:00+00:00",
+        "end": "2026-01-01T00:00:00+00:00",
+        "status": "active",
+        "payouts": [],
+        "net": 370.17849999997065,
+        "pf": 1.2892950699756198,
+        "dd": 3.3350012525435497,
+        "fees_included": false,
+        "max_calendar_gap_days": 3.74,
+        "months_observed": 8,
+        "payout_months": []
+      }
+    },
+    "2026_NewInefficientCountermoveSolo": {
+      "evaluation": "passed",
+      "funded": {
+        "start": "2026-09-02T00:00:00+00:00",
+        "end": "2026-11-01T00:00:00+00:00",
+        "status": "active",
+        "payouts": [],
+        "net": -41.74000000000653,
+        "pf": 0.6596625979468479,
+        "dd": 1.641901931649413,
+        "fees_included": false,
+        "max_calendar_gap_days": 11.46,
+        "months_observed": 2,
+        "payout_months": []
+      }
+    },
+    "2026_NewInefficientCountermoveMixed": {
+      "evaluation": "passed",
+      "funded": {
+        "start": "2026-03-20T00:00:00+00:00",
+        "end": "2026-11-01T00:00:00+00:00",
+        "status": "active",
+        "payouts": [],
+        "net": 433.3269999998949,
+        "pf": 1.2460534810735036,
+        "dd": 3.5956850661247297,
+        "fees_included": false,
+        "max_calendar_gap_days": 5.34,
+        "months_observed": 8,
+        "payout_months": []
+      }
+    }
+  }
+}

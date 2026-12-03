@@ -1,0 +1,122 @@
+{
+  "trades": 70,
+  "wins": 33,
+  "win_rate_pct": 47.14285714285714,
+  "net": 114.81999999997137,
+  "pf": 1.201555994017511,
+  "gross_profit": 684.4879999999924,
+  "gross_loss": 569.6680000000208,
+  "average_win": 20.742060606060377,
+  "average_loss": -15.396432432432995,
+  "expectancy": 1.6402857142853053,
+  "worst_trade": -24.22800000000112,
+  "net_without_best": 82.00799999997162,
+  "sortino": 0.1426870144271068,
+  "name": "RetainedStructureResearch_2026_portfolio_funded_combined_mask5_phase_split_H039",
+  "phase": "funded",
+  "start": "2026-07-16T00:00:00+00:00",
+  "end_exclusive": "2026-11-01T00:00:00+00:00",
+  "unrestricted": {
+    "status": "active",
+    "time": null,
+    "entries": 70,
+    "closes": 70,
+    "balance": 5114.819999999978,
+    "equity": 5114.819999999978,
+    "minimum_equity": 4978.884,
+    "first_trade": "2026-07-16T08:30:00.084000+00:00",
+    "payout_anchor": 5000.0,
+    "next_payout_window": null,
+    "max_equity_drawdown_usd": 171.3270000000066,
+    "max_equity_drawdown_pct": 3.319335423817117,
+    "max_floating_loss": 24.20800000000054,
+    "max_used_margin_to_equity": 0.009122575193538028,
+    "overnight_resets": 0,
+    "peak_equity": 5161.48499999999,
+    "rule_events": [],
+    "protector_strikes": 0,
+    "qualifying_days": 7,
+    "deductions": 0.0,
+    "modeled_payouts": [],
+    "modeled_cash_received": 0.0
+  },
+  "atlas": {
+    "status": "active",
+    "time": null,
+    "entries": 70,
+    "closes": 70,
+    "balance": 5006.700999999979,
+    "equity": 5006.700999999979,
+    "minimum_equity": 4919.28399999998,
+    "first_trade": "2026-07-16T08:30:00.084000+00:00",
+    "payout_anchor": 5000.0,
+    "next_payout_window": "2026-07-30T00:00:00+00:00",
+    "max_equity_drawdown_usd": 206.68900000001395,
+    "max_equity_drawdown_pct": 4.03219057142935,
+    "max_floating_loss": 24.20800000000054,
+    "max_used_margin_to_equity": 0.018343143780698453,
+    "overnight_resets": 0,
+    "peak_equity": 5125.972999999994,
+    "rule_events": [
+      {
+        "time": "2026-08-07T12:30:07.357000+00:00",
+        "event": "profit_deduction",
+        "amount": 27.15999999999971,
+        "ticket": 28
+      },
+      {
+        "time": "2026-09-04T12:30:01.912000+00:00",
+        "event": "profit_deduction",
+        "amount": 30.741999999999134,
+        "ticket": 62
+      },
+      {
+        "time": "2026-09-30T12:31:40.775000+00:00",
+        "event": "profit_deduction",
+        "amount": 18.98299999999912,
+        "ticket": 96
+      },
+      {
+        "time": "2026-10-02T12:30:02.140000+00:00",
+        "event": "profit_deduction",
+        "amount": 31.234000000000236,
+        "ticket": 100
+      }
+    ],
+    "protector_strikes": 0,
+    "qualifying_days": 4,
+    "deductions": 108.1189999999982,
+    "modeled_payouts": [],
+    "modeled_cash_received": 0.0
+  },
+  "news_coverage": "Selected USD releases only; historical Atlas all-currency restrictions unverified.",
+  "payout_assumption": "Request USD 100 cash while flat, normal 90% split (50% after first Protector), immediate settlement and verified KYC assumed; no real payments.",
+  "native_net": 119.44000000000001,
+  "selection": {
+    "decisions": 177,
+    "unexpected_retained_signals": 0,
+    "retained_candidates": 0,
+    "model_vetoes": 0,
+    "new_candidates_chosen": 70,
+    "new_fills": 70
+  },
+  "next_funded_start": null,
+  "payout_schedule": "Optional Access weekly add-on scenario, first 14 days and then every 7.",
+  "by_strategy": {
+    "STRUCTURE_BREAK_RETEST": {
+      "trades": 70,
+      "wins": 33,
+      "win_rate_pct": 47.14285714285714,
+      "net": 114.81999999997137,
+      "pf": 1.201555994017511,
+      "gross_profit": 684.4879999999924,
+      "gross_loss": 569.6680000000208,
+      "average_win": 20.742060606060377,
+      "average_loss": -15.396432432432995,
+      "expectancy": 1.6402857142853053,
+      "worst_trade": -24.22800000000112,
+      "net_without_best": 82.00799999997162,
+      "sortino": 0.1426870144271068
+    }
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "training_year": 2024,
+  "positive_pairs": 6,
+  "screen": [
+    [
+      -0.9363349463337141,
+      0.0,
+      "OilRiskOff",
+      "SpreadRecovery"
+    ],
+    [
+      -5.249749999999977,
+      -1.6050000000001639,
+      "PlatinumPalladium",
+      "SpreadRecovery"
+    ],
+    [
+      -6.893249999999921,
+      -0.5767288383721367,
+      "OilRiskOff",
+      "PlatinumPalladium"
+    ],
+    [
+      -7.4915509940954665,
+      7.881391519712796,
+      "PlatinumPalladium",
+      "PlatinumResidual"
+    ],
+    [
+      -11.285349731798156,
+      15.778648354085034,
+      "PlatinumResidual",
+      "SpreadRecovery"
+    ]
+  ],
+  "runs": {
+    "2025": {
+      "100": {
+        "start": "2025-01-01T00:00:00+00:00",
+        "end": "2026-01-01T00:00:00+00:00",
+        "status": "active",
+        "payouts": [
+          {
+            "time": "2025-10-21T07:36:03.307000+00:00",
+            "gross": 111.12,
+            "modeled_cash": 100.0
+          }
+        ],
+        "net": 473.61349999997213,
+        "pf": 1.2623680926061875,
+        "dd": 3.357257413326097,
+        "fees_included": false,
+        "max_calendar_gap_days": 8.09,
+        "months_observed": 12,
+        "payout_months": [
+          "2025-10"
+        ]
+      },
+      "200": {
+        "start": "2025-01-01T00:00:00+00:00",
+        "end": "2026-01-01T00:00:00+00:00",
+        "status": "active",
+        "payouts": [
+          {
+            "time": "2025-10-21T07:36:03.307000+00:00",
+            "gross": 222.23,
+            "modeled_cash": 200.0
+          }
+        ],
+        "net": 473.61349999997213,
+        "pf": 1.2623680926061875,
+        "dd": 3.4275383064207388,
+        "fees_included": false,
+        "max_calendar_gap_days": 8.09,
+        "months_observed": 12,
+        "payout_months": [
+          "2025-10"
+        ]
+      }
+    },
+    "2026": {
+      "100": {
+        "start": "2026-01-01T00:00:00+00:00",
+        "end": "2026-11-01T00:00:00+00:00",
+        "status": "active",
+        "payouts": [
+          {
+            "time": "2026-09-28T14:38:42.309000+00:00",
+            "gross": 111.12,
+            "modeled_cash": 100.0
+          }
+        ],
+        "net": 456.8769999998759,
+        "pf": 1.2235852468394084,
+        "dd": 4.501412143202513,
+        "fees_included": false,
+        "max_calendar_gap_days": 17.98,
+        "months_observed": 10,
+        "payout_months": [
+          "2026-09"
+        ]
+      },
+      "200": {
+        "start": "2026-01-01T00:00:00+00:00",
+        "end": "2026-11-01T00:00:00+00:00",
+        "status": "active",
+        "payouts": [
+          {
+            "time": "2026-09-28T14:38:42.309000+00:00",
+            "gross": 222.23,
+            "modeled_cash": 200.0
+          }
+        ],
+        "net": 456.8769999998759,
+        "pf": 1.2235852468394084,
+        "dd": 4.501412143202513,
+        "fees_included": false,
+        "max_calendar_gap_days": 17.98,
+        "months_observed": 10,
+        "payout_months": [
+          "2026-09"
+        ]
+      }
+    }
+  }
+}

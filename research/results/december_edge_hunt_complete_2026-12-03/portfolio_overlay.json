@@ -1,0 +1,2602 @@
+{
+  "2025": {
+    "original": {
+      "funded_start": "2025-04-29",
+      "benchmark": {
+        "trades": 80,
+        "wins": 37,
+        "win_rate_pct": 46.25,
+        "net": 345.461499999991,
+        "pf": 1.7520315823157857,
+        "gross_profit": 804.8324999999992,
+        "gross_loss": 459.3710000000082,
+        "standard": {
+          "status": "active",
+          "time": null,
+          "modeled_payouts": [
+            {
+              "time": "2025-10-28T08:36:37.373000+00:00",
+              "gross": 111.11,
+              "modeled_cash": 100.0
+            }
+          ],
+          "modeled_cash_received": 100.0,
+          "max_equity_drawdown_pct": 1.7696449687597062,
+          "deductions": 14.084000000000142
+        },
+        "weekly": {
+          "status": "active",
+          "time": null,
+          "modeled_payouts": [
+            {
+              "time": "2025-10-28T08:36:37.373000+00:00",
+              "gross": 111.12,
+              "modeled_cash": 100.0
+            }
+          ],
+          "modeled_cash_received": 100.0,
+          "max_equity_drawdown_pct": 1.7696483464027408,
+          "deductions": 14.084000000000142
+        }
+      },
+      "additions": {
+        "SpreadRecovery": {
+          "trades": 82,
+          "wins": 37,
+          "win_rate_pct": 45.1219512195122,
+          "net": 323.1144999999914,
+          "pf": 1.6707544663059841,
+          "gross_profit": 804.8324999999992,
+          "gross_loss": 481.71800000000786,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2025-11-10T12:54:15.401000+00:00",
+                "gross": 111.11,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 1.7772253053866685,
+            "deductions": 14.084000000000142
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2025-11-10T12:54:15.401000+00:00",
+                "gross": 111.12,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 1.7772287120282126,
+            "deductions": 14.084000000000142
+          },
+          "retained_skipped": 0,
+          "extra_skipped": 0,
+          "extra_fills": 2,
+          "extra_net": -22.34699999999959
+        },
+        "SemivarianceRotation": {
+          "trades": 141,
+          "wins": 69,
+          "win_rate_pct": 48.93617021276596,
+          "net": 603.5304679734459,
+          "pf": 1.7862544234817432,
+          "gross_profit": 1371.1324679734605,
+          "gross_loss": 767.6020000000153,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2025-10-20T12:39:41.872000+00:00",
+                "gross": 111.11,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 1.5605858180221062,
+            "deductions": 14.084000000000142
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2025-10-20T12:39:41.872000+00:00",
+                "gross": 111.12,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 1.5605886826639614,
+            "deductions": 14.084000000000142
+          },
+          "retained_skipped": 7,
+          "extra_skipped": 16,
+          "extra_fills": 68,
+          "extra_net": 214.9049679734541
+        },
+        "MinuteBreadthDivergence": {
+          "trades": 96,
+          "wins": 45,
+          "win_rate_pct": 46.875,
+          "net": 379.080765868611,
+          "pf": 1.6845863033689357,
+          "gross_profit": 932.8177658686208,
+          "gross_loss": 553.7370000000097,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2025-10-28T08:36:37.373000+00:00",
+                "gross": 111.11,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 1.762044055691125,
+            "deductions": 14.084000000000142
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2025-10-28T08:36:37.373000+00:00",
+                "gross": 111.12,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 1.7620474043813923,
+            "deductions": 14.084000000000142
+          },
+          "retained_skipped": 0,
+          "extra_skipped": 2,
+          "extra_fills": 16,
+          "extra_net": 33.61926586861995
+        },
+        "FridayUnwind": {
+          "trades": 87,
+          "wins": 38,
+          "win_rate_pct": 43.67816091954023,
+          "net": 303.4784999999906,
+          "pf": 1.591332804635882,
+          "gross_profit": 816.6894999999995,
+          "gross_loss": 513.2110000000088,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2025-11-10T12:54:15.401000+00:00",
+                "gross": 111.11,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 1.8427737868501701,
+            "deductions": 14.084000000000142
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2025-11-10T12:54:15.401000+00:00",
+                "gross": 111.12,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 1.8427737868501701,
+            "deductions": 14.084000000000142
+          },
+          "retained_skipped": 0,
+          "extra_skipped": 0,
+          "extra_fills": 7,
+          "extra_net": -41.98300000000029
+        },
+        "MonthEndRebalance": {
+          "trades": 86,
+          "wins": 40,
+          "win_rate_pct": 46.51162790697674,
+          "net": 394.12519718132785,
+          "pf": 1.8052245274002383,
+          "gross_profit": 883.5851971813363,
+          "gross_loss": 489.4600000000087,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2025-10-28T08:36:37.373000+00:00",
+                "gross": 111.11,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 1.855114876371852,
+            "deductions": 14.084000000000142
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2025-10-28T08:36:37.373000+00:00",
+                "gross": 111.12,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 1.855114876371852,
+            "deductions": 14.084000000000142
+          },
+          "retained_skipped": 0,
+          "extra_skipped": 0,
+          "extra_fills": 6,
+          "extra_net": 48.663697181336865
+        },
+        "MondayGapAcceptance": {
+          "trades": 87,
+          "wins": 39,
+          "win_rate_pct": 44.827586206896555,
+          "net": 339.1019901843242,
+          "pf": 1.6557586725254376,
+          "gross_profit": 856.2159901843323,
+          "gross_loss": 517.114000000008,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [],
+            "modeled_cash_received": 0.0,
+            "max_equity_drawdown_pct": 1.734957572820241,
+            "deductions": 14.084000000000142
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [],
+            "modeled_cash_received": 0.0,
+            "max_equity_drawdown_pct": 1.734957572820241,
+            "deductions": 14.084000000000142
+          },
+          "retained_skipped": 0,
+          "extra_skipped": 3,
+          "extra_fills": 7,
+          "extra_net": -6.359509815666687
+        },
+        "LagOneReversal": {
+          "trades": 81,
+          "wins": 37,
+          "win_rate_pct": 45.67901234567901,
+          "net": 336.091499999991,
+          "pf": 1.7170089665721262,
+          "gross_profit": 804.8324999999992,
+          "gross_loss": 468.7410000000083,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2025-11-07T15:46:32.203000+00:00",
+                "gross": 111.11,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 1.7728154844152761,
+            "deductions": 14.084000000000142
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2025-11-07T15:46:32.203000+00:00",
+                "gross": 111.12,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 1.7728188741720103,
+            "deductions": 14.084000000000142
+          },
+          "retained_skipped": 0,
+          "extra_skipped": 0,
+          "extra_fills": 1,
+          "extra_net": -9.370000000000037
+        },
+        "PriorDayExcursion": {
+          "trades": 81,
+          "wins": 37,
+          "win_rate_pct": 45.67901234567901,
+          "net": 329.0259055673133,
+          "pf": 1.6965471880281806,
+          "gross_profit": 801.3929055673212,
+          "gross_loss": 472.36700000000803,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2025-11-07T15:46:32.203000+00:00",
+                "gross": 111.11,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 1.774045460620541,
+            "deductions": 10.644405567322192
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2025-11-07T15:46:32.203000+00:00",
+                "gross": 111.12,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 1.7740488550825253,
+            "deductions": 10.644405567322192
+          },
+          "retained_skipped": 1,
+          "extra_skipped": 1,
+          "extra_fills": 2,
+          "extra_net": -2.3515944326775955
+        },
+        "CurvedRetracement": {
+          "trades": 146,
+          "wins": 68,
+          "win_rate_pct": 46.57534246575342,
+          "net": 415.9046072012275,
+          "pf": 1.4734005206337526,
+          "gross_profit": 1294.45160720124,
+          "gross_loss": 878.5470000000125,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2025-10-20T12:19:20.097000+00:00",
+                "gross": 111.11,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 2.8861092419946965,
+            "deductions": 25.032339858841787
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2025-10-20T12:19:20.097000+00:00",
+                "gross": 111.12,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 2.8861146534535633,
+            "deductions": 25.032339858841787
+          },
+          "retained_skipped": 8,
+          "extra_skipped": 15,
+          "extra_fills": 74,
+          "extra_net": 149.89310720123575
+        },
+        "PlatinumResidual": {
+          "trades": 188,
+          "wins": 88,
+          "win_rate_pct": 46.808510638297875,
+          "net": 379.21102176273644,
+          "pf": 1.3151469951480501,
+          "gross_profit": 1582.4940217627518,
+          "gross_loss": 1203.2830000000156,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2025-07-21T12:43:18.548000+00:00",
+                "gross": 111.11,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 4.773938233213036,
+            "deductions": 28.041745144601627
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2025-07-21T12:43:18.548000+00:00",
+                "gross": 111.12,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 4.77394755392166,
+            "deductions": 28.041745144601627
+          },
+          "retained_skipped": 8,
+          "extra_skipped": 14,
+          "extra_fills": 116,
+          "extra_net": -20.97147823725389
+        },
+        "PlatinumPalladium": {
+          "trades": 88,
+          "wins": 40,
+          "win_rate_pct": 45.45454545454545,
+          "net": 328.5530454880285,
+          "pf": 1.6531947607486825,
+          "gross_profit": 831.5470454880369,
+          "gross_loss": 502.9940000000085,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2025-11-10T12:54:15.401000+00:00",
+                "gross": 111.11,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 1.780765105349585,
+            "deductions": 14.084000000000142
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2025-11-10T12:54:15.401000+00:00",
+                "gross": 111.12,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 1.7807685255750574,
+            "deductions": 14.084000000000142
+          },
+          "retained_skipped": 0,
+          "extra_skipped": 0,
+          "extra_fills": 8,
+          "extra_net": -16.908454511962447
+        },
+        "OilRiskOff": {
+          "trades": 84,
+          "wins": 39,
+          "win_rate_pct": 46.42857142857143,
+          "net": 338.61010083258225,
+          "pf": 1.6953265038247494,
+          "gross_profit": 825.5901008325908,
+          "gross_loss": 486.9800000000085,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2025-11-10T12:54:15.401000+00:00",
+                "gross": 111.11,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 1.7765302830900715,
+            "deductions": 14.084000000000142
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2025-11-10T12:54:15.401000+00:00",
+                "gross": 111.12,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 1.7765336870676531,
+            "deductions": 14.084000000000142
+          },
+          "retained_skipped": 0,
+          "extra_skipped": 0,
+          "extra_fills": 4,
+          "extra_net": -6.8513991674086725
+        },
+        "CrudeBasisShock": {
+          "trades": 84,
+          "wins": 37,
+          "win_rate_pct": 44.047619047619044,
+          "net": 291.29849999999044,
+          "pf": 1.5672428699949474,
+          "gross_profit": 804.8324999999992,
+          "gross_loss": 513.5340000000089,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [],
+            "modeled_cash_received": 0.0,
+            "max_equity_drawdown_pct": 1.7506171587746615,
+            "deductions": 14.084000000000142
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [],
+            "modeled_cash_received": 0.0,
+            "max_equity_drawdown_pct": 1.7506171587746615,
+            "deductions": 14.084000000000142
+          },
+          "retained_skipped": 0,
+          "extra_skipped": 0,
+          "extra_fills": 4,
+          "extra_net": -54.163000000000594
+        },
+        "CryptoLiquidation": {
+          "trades": 112,
+          "wins": 50,
+          "win_rate_pct": 44.642857142857146,
+          "net": 181.7392687003113,
+          "pf": 1.2401991870417057,
+          "gross_profit": 938.3582687003246,
+          "gross_loss": 756.6190000000131,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [],
+            "modeled_cash_received": 0.0,
+            "max_equity_drawdown_pct": 3.8423980825533466,
+            "deductions": 14.084000000000142
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [],
+            "modeled_cash_received": 0.0,
+            "max_equity_drawdown_pct": 3.8423980825533466,
+            "deductions": 14.084000000000142
+          },
+          "retained_skipped": 0,
+          "extra_skipped": 1,
+          "extra_fills": 32,
+          "extra_net": -163.72223129967972
+        },
+        "EquitySectorDivergence": {
+          "trades": 96,
+          "wins": 45,
+          "win_rate_pct": 46.875,
+          "net": 400.21497527190803,
+          "pf": 1.7468494754743247,
+          "gross_profit": 936.0859752719165,
+          "gross_loss": 535.8710000000084,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2025-10-28T08:36:37.373000+00:00",
+                "gross": 111.11,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 1.5636378816848397,
+            "deductions": 14.084000000000142
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2025-10-28T08:36:37.373000+00:00",
+                "gross": 111.12,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 1.5636408544349716,
+            "deductions": 14.084000000000142
+          },
+          "retained_skipped": 0,
+          "extra_skipped": 3,
+          "extra_fills": 16,
+          "extra_net": 54.75347527191701
+        },
+        "EquityCorrelationFlip": {
+          "trades": 80,
+          "wins": 37,
+          "win_rate_pct": 46.25,
+          "net": 345.4614999999907,
+          "pf": 1.752031582315785,
+          "gross_profit": 804.8324999999993,
+          "gross_loss": 459.37100000000845,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2025-10-28T08:36:37.373000+00:00",
+                "gross": 111.11,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 1.7696449687597062,
+            "deductions": 14.084000000000142
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2025-10-28T08:36:37.373000+00:00",
+                "gross": 111.12,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 1.7696483464027408,
+            "deductions": 14.084000000000142
+          },
+          "retained_skipped": 0,
+          "extra_skipped": 0,
+          "extra_fills": 0,
+          "extra_net": 0.0
+        }
+      }
+    },
+    "ai": {
+      "funded_start": "2025-06-03",
+      "benchmark": {
+        "trades": 48,
+        "wins": 24,
+        "win_rate_pct": 50.0,
+        "net": 322.51049999999657,
+        "pf": 2.15191783610794,
+        "gross_profit": 602.4875,
+        "gross_loss": 279.9770000000034,
+        "standard": {
+          "status": "active",
+          "time": null,
+          "modeled_payouts": [
+            {
+              "time": "2025-11-14T13:13:57.904000+00:00",
+              "gross": 111.11,
+              "modeled_cash": 100.0
+            }
+          ],
+          "modeled_cash_received": 100.0,
+          "max_equity_drawdown_pct": 1.5664152266830746,
+          "deductions": 14.084000000000142
+        },
+        "weekly": {
+          "status": "active",
+          "time": null,
+          "modeled_payouts": [
+            {
+              "time": "2025-11-14T13:13:57.904000+00:00",
+              "gross": 111.12,
+              "modeled_cash": 100.0
+            }
+          ],
+          "modeled_cash_received": 100.0,
+          "max_equity_drawdown_pct": 1.5664182393436206,
+          "deductions": 14.084000000000142
+        }
+      },
+      "additions": {
+        "SpreadRecovery": {
+          "trades": 49,
+          "wins": 24,
+          "win_rate_pct": 48.97959183673469,
+          "net": 312.20349999999655,
+          "pf": 2.0755105345110065,
+          "gross_profit": 602.4875,
+          "gross_loss": 290.28400000000335,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2025-12-29T13:51:06.505000+00:00",
+                "gross": 111.11,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 1.5366243262470043,
+            "deductions": 14.084000000000142
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2025-12-29T13:51:06.505000+00:00",
+                "gross": 111.12,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 1.5366243262470043,
+            "deductions": 14.084000000000142
+          },
+          "retained_skipped": 0,
+          "extra_skipped": 0,
+          "extra_fills": 1,
+          "extra_net": -10.306999999999935
+        },
+        "SemivarianceRotation": {
+          "trades": 104,
+          "wins": 51,
+          "win_rate_pct": 49.03846153846153,
+          "net": 488.9943844645676,
+          "pf": 1.8460578863614554,
+          "gross_profit": 1066.9623844645798,
+          "gross_loss": 577.968000000012,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2025-12-31T14:35:05.609000+00:00",
+                "gross": 111.11,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 1.5085910514440724,
+            "deductions": 14.084000000000142
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2025-12-31T14:35:05.609000+00:00",
+                "gross": 111.12,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 1.5085910514440724,
+            "deductions": 14.084000000000142
+          },
+          "retained_skipped": 2,
+          "extra_skipped": 13,
+          "extra_fills": 58,
+          "extra_net": 154.84388446457137
+        },
+        "MinuteBreadthDivergence": {
+          "trades": 62,
+          "wins": 31,
+          "win_rate_pct": 50.0,
+          "net": 352.49154754480367,
+          "pf": 1.977809564024619,
+          "gross_profit": 712.9825475448091,
+          "gross_loss": 360.49100000000516,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2025-11-10T12:54:15.401000+00:00",
+                "gross": 111.11,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 1.5607232391267636,
+            "deductions": 14.084000000000142
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2025-11-10T12:54:15.401000+00:00",
+                "gross": 111.12,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 1.5607262299324571,
+            "deductions": 14.084000000000142
+          },
+          "retained_skipped": 0,
+          "extra_skipped": 1,
+          "extra_fills": 14,
+          "extra_net": 29.981047544807335
+        },
+        "FridayUnwind": {
+          "trades": 55,
+          "wins": 25,
+          "win_rate_pct": 45.45454545454545,
+          "net": 280.5274999999963,
+          "pf": 1.840363133093859,
+          "gross_profit": 614.3445000000003,
+          "gross_loss": 333.8170000000041,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [],
+            "modeled_cash_received": 0.0,
+            "max_equity_drawdown_pct": 1.5411997249702933,
+            "deductions": 14.084000000000142
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [],
+            "modeled_cash_received": 0.0,
+            "max_equity_drawdown_pct": 1.5411997249702933,
+            "deductions": 14.084000000000142
+          },
+          "retained_skipped": 0,
+          "extra_skipped": 0,
+          "extra_fills": 7,
+          "extra_net": -41.98300000000029
+        },
+        "MonthEndRebalance": {
+          "trades": 53,
+          "wins": 26,
+          "win_rate_pct": 49.056603773584904,
+          "net": 357.3431971813334,
+          "pf": 2.1524746253421174,
+          "gross_profit": 667.4091971813373,
+          "gross_loss": 310.06600000000384,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2025-11-10T12:54:15.401000+00:00",
+                "gross": 111.11,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 1.5615044782685832,
+            "deductions": 14.084000000000142
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2025-11-10T12:54:15.401000+00:00",
+                "gross": 111.12,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 1.5615074720691977,
+            "deductions": 14.084000000000142
+          },
+          "retained_skipped": 0,
+          "extra_skipped": 0,
+          "extra_fills": 5,
+          "extra_net": 34.83269718133688
+        },
+        "MondayGapAcceptance": {
+          "trades": 52,
+          "wins": 26,
+          "win_rate_pct": 50.0,
+          "net": 351.5229901843296,
+          "pf": 2.1626436761094032,
+          "gross_profit": 653.8709901843331,
+          "gross_loss": 302.34800000000337,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [],
+            "modeled_cash_received": 0.0,
+            "max_equity_drawdown_pct": 1.5253089506713602,
+            "deductions": 14.084000000000142
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [],
+            "modeled_cash_received": 0.0,
+            "max_equity_drawdown_pct": 1.5253089506713602,
+            "deductions": 14.084000000000142
+          },
+          "retained_skipped": 0,
+          "extra_skipped": 2,
+          "extra_fills": 4,
+          "extra_net": 29.012490184333146
+        },
+        "LagOneReversal": {
+          "trades": 49,
+          "wins": 24,
+          "win_rate_pct": 48.97959183673469,
+          "net": 313.14049999999645,
+          "pf": 2.08223171486137,
+          "gross_profit": 602.4875,
+          "gross_loss": 289.34700000000345,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2025-12-29T13:51:06.505000+00:00",
+                "gross": 111.11,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 1.536352723722611,
+            "deductions": 14.084000000000142
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2025-12-29T13:51:06.505000+00:00",
+                "gross": 111.12,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 1.536352723722611,
+            "deductions": 14.084000000000142
+          },
+          "retained_skipped": 0,
+          "extra_skipped": 0,
+          "extra_fills": 1,
+          "extra_net": -9.370000000000037
+        },
+        "PriorDayExcursion": {
+          "trades": 50,
+          "wins": 24,
+          "win_rate_pct": 48.0,
+          "net": 297.36190556731844,
+          "pf": 1.9856669038911814,
+          "gross_profit": 599.047905567322,
+          "gross_loss": 301.68600000000356,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [],
+            "modeled_cash_received": 0.0,
+            "max_equity_drawdown_pct": 1.539937065743496,
+            "deductions": 10.644405567322192
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [],
+            "modeled_cash_received": 0.0,
+            "max_equity_drawdown_pct": 1.539937065743496,
+            "deductions": 10.644405567322192
+          },
+          "retained_skipped": 1,
+          "extra_skipped": 0,
+          "extra_fills": 3,
+          "extra_net": -11.064594432677934
+        },
+        "CurvedRetracement": {
+          "trades": 113,
+          "wins": 55,
+          "win_rate_pct": 48.67256637168141,
+          "net": 378.8119698996866,
+          "pf": 1.5602857099114513,
+          "gross_profit": 1054.9169698996957,
+          "gross_loss": 676.1050000000089,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2025-10-28T08:36:37.373000+00:00",
+                "gross": 111.11,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 2.7021130945606453,
+            "deductions": 25.032339858841787
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2025-10-28T08:36:37.373000+00:00",
+                "gross": 111.12,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 2.702118212839142,
+            "deductions": 25.032339858841787
+          },
+          "retained_skipped": 6,
+          "extra_skipped": 10,
+          "extra_fills": 71,
+          "extra_net": 127.50546989968885
+        },
+        "PlatinumResidual": {
+          "trades": 151,
+          "wins": 72,
+          "win_rate_pct": 47.682119205298015,
+          "net": 353.7889540857777,
+          "pf": 1.3670664829054289,
+          "gross_profit": 1317.616954085789,
+          "gross_loss": 963.8280000000112,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2025-10-31T16:09:29.325000+00:00",
+                "gross": 111.11,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 3.855293535071426,
+            "deductions": 28.041745144601627
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2025-10-31T16:09:29.325000+00:00",
+                "gross": 111.12,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 3.855293535071426,
+            "deductions": 28.041745144601627
+          },
+          "retained_skipped": 4,
+          "extra_skipped": 7,
+          "extra_fills": 107,
+          "extra_net": -11.740545914218298
+        },
+        "PlatinumPalladium": {
+          "trades": 53,
+          "wins": 26,
+          "win_rate_pct": 49.056603773584904,
+          "net": 320.36604548803416,
+          "pf": 2.040179893204771,
+          "gross_profit": 628.3570454880378,
+          "gross_loss": 307.99100000000357,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2025-12-29T13:51:06.505000+00:00",
+                "gross": 111.11,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 1.538844291080114,
+            "deductions": 14.084000000000142
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2025-12-29T13:51:06.505000+00:00",
+                "gross": 111.12,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 1.538844291080114,
+            "deductions": 14.084000000000142
+          },
+          "retained_skipped": 0,
+          "extra_skipped": 0,
+          "extra_fills": 5,
+          "extra_net": -2.1444545119623406
+        },
+        "OilRiskOff": {
+          "trades": 51,
+          "wins": 26,
+          "win_rate_pct": 50.98039215686274,
+          "net": 331.68210083258805,
+          "pf": 2.137600109865053,
+          "gross_profit": 623.2451008325916,
+          "gross_loss": 291.56300000000334,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2025-11-14T13:13:57.904000+00:00",
+                "gross": 111.11,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 1.5677066104785924,
+            "deductions": 14.084000000000142
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2025-11-14T13:13:57.904000+00:00",
+                "gross": 111.12,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 1.5677096281085847,
+            "deductions": 14.084000000000142
+          },
+          "retained_skipped": 0,
+          "extra_skipped": 0,
+          "extra_fills": 3,
+          "extra_net": 9.171600832591611
+        },
+        "CrudeBasisShock": {
+          "trades": 52,
+          "wins": 24,
+          "win_rate_pct": 46.15384615384615,
+          "net": 268.347499999996,
+          "pf": 1.803099000418964,
+          "gross_profit": 602.4875,
+          "gross_loss": 334.1400000000041,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [],
+            "modeled_cash_received": 0.0,
+            "max_equity_drawdown_pct": 1.5494449288805168,
+            "deductions": 14.084000000000142
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [],
+            "modeled_cash_received": 0.0,
+            "max_equity_drawdown_pct": 1.5494449288805168,
+            "deductions": 14.084000000000142
+          },
+          "retained_skipped": 0,
+          "extra_skipped": 0,
+          "extra_fills": 4,
+          "extra_net": -54.163000000000594
+        },
+        "CryptoLiquidation": {
+          "trades": 78,
+          "wins": 36,
+          "win_rate_pct": 46.15384615384615,
+          "net": 155.76126870031706,
+          "pf": 1.2710036914736402,
+          "gross_profit": 730.5182687003256,
+          "gross_loss": 574.7570000000084,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [],
+            "modeled_cash_received": 0.0,
+            "max_equity_drawdown_pct": 3.5523250149353487,
+            "deductions": 14.084000000000142
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [],
+            "modeled_cash_received": 0.0,
+            "max_equity_drawdown_pct": 3.5523250149353487,
+            "deductions": 14.084000000000142
+          },
+          "retained_skipped": 0,
+          "extra_skipped": 1,
+          "extra_fills": 30,
+          "extra_net": -166.74923129967948
+        },
+        "EquitySectorDivergence": {
+          "trades": 64,
+          "wins": 32,
+          "win_rate_pct": 50.0,
+          "net": 388.9229752719137,
+          "pf": 2.127907984130497,
+          "gross_profit": 733.7409752719173,
+          "gross_loss": 344.8180000000035,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2025-11-10T12:54:15.401000+00:00",
+                "gross": 111.11,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 1.5720629025862451,
+            "deductions": 14.084000000000142
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2025-11-10T12:54:15.401000+00:00",
+                "gross": 111.12,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 1.5720659074575987,
+            "deductions": 14.084000000000142
+          },
+          "retained_skipped": 0,
+          "extra_skipped": 1,
+          "extra_fills": 16,
+          "extra_net": 66.41247527191712
+        },
+        "EquityCorrelationFlip": {
+          "trades": 48,
+          "wins": 24,
+          "win_rate_pct": 50.0,
+          "net": 322.5104999999962,
+          "pf": 2.1519178361079403,
+          "gross_profit": 602.4875000000001,
+          "gross_loss": 279.9770000000034,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2025-11-14T13:13:57.904000+00:00",
+                "gross": 111.11,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 1.5664152266830746,
+            "deductions": 14.084000000000142
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2025-11-14T13:13:57.904000+00:00",
+                "gross": 111.12,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 1.5664182393436206,
+            "deductions": 14.084000000000142
+          },
+          "retained_skipped": 0,
+          "extra_skipped": 0,
+          "extra_fills": 0,
+          "extra_net": 0.0
+        }
+      }
+    }
+  },
+  "2026": {
+    "original": {
+      "funded_start": "2026-03-20",
+      "benchmark": {
+        "trades": 59,
+        "wins": 29,
+        "win_rate_pct": 49.152542372881356,
+        "net": 313.2239999999643,
+        "pf": 1.578491088743099,
+        "gross_profit": 854.6739999999878,
+        "gross_loss": 541.4500000000234,
+        "standard": {
+          "status": "active",
+          "time": null,
+          "modeled_payouts": [
+            {
+              "time": "2026-10-19T15:51:46.388000+00:00",
+              "gross": 111.11,
+              "modeled_cash": 100.0
+            }
+          ],
+          "modeled_cash_received": 100.0,
+          "max_equity_drawdown_pct": 3.5496394358146,
+          "deductions": 0.0
+        },
+        "weekly": {
+          "status": "active",
+          "time": null,
+          "modeled_payouts": [
+            {
+              "time": "2026-10-19T15:51:46.388000+00:00",
+              "gross": 111.12,
+              "modeled_cash": 100.0
+            }
+          ],
+          "modeled_cash_received": 100.0,
+          "max_equity_drawdown_pct": 3.5496394358146,
+          "deductions": 0.0
+        }
+      },
+      "additions": {
+        "SpreadRecovery": {
+          "trades": 59,
+          "wins": 29,
+          "win_rate_pct": 49.152542372881356,
+          "net": 313.22399999996424,
+          "pf": 1.5784910887430985,
+          "gross_profit": 854.6739999999879,
+          "gross_loss": 541.4500000000236,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2026-10-19T15:51:46.388000+00:00",
+                "gross": 111.11,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 3.5496394358146,
+            "deductions": 0.0
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2026-10-19T15:51:46.388000+00:00",
+                "gross": 111.12,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 3.5496394358146,
+            "deductions": 0.0
+          },
+          "retained_skipped": 0,
+          "extra_skipped": 0,
+          "extra_fills": 0,
+          "extra_net": 0.0
+        },
+        "SemivarianceRotation": {
+          "trades": 116,
+          "wins": 50,
+          "win_rate_pct": 43.103448275862064,
+          "net": 161.1655064734265,
+          "pf": 1.1389820289108439,
+          "gross_profit": 1320.779506473476,
+          "gross_loss": 1159.6140000000498,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [],
+            "modeled_cash_received": 0.0,
+            "max_equity_drawdown_pct": 4.475232145545505,
+            "deductions": 44.003615444471215
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [],
+            "modeled_cash_received": 0.0,
+            "max_equity_drawdown_pct": 4.475232145545505,
+            "deductions": 44.003615444471215
+          },
+          "retained_skipped": 7,
+          "extra_skipped": 5,
+          "extra_fills": 64,
+          "extra_net": -149.15949352654226
+        },
+        "MinuteBreadthDivergence": {
+          "trades": 67,
+          "wins": 32,
+          "win_rate_pct": 47.76119402985074,
+          "net": 264.73599999995844,
+          "pf": 1.4262675185489664,
+          "gross_profit": 885.7919999999858,
+          "gross_loss": 621.0560000000273,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [],
+            "modeled_cash_received": 0.0,
+            "max_equity_drawdown_pct": 4.02927682015164,
+            "deductions": 0.0
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [],
+            "modeled_cash_received": 0.0,
+            "max_equity_drawdown_pct": 4.02927682015164,
+            "deductions": 0.0
+          },
+          "retained_skipped": 0,
+          "extra_skipped": 2,
+          "extra_fills": 8,
+          "extra_net": -48.488000000006
+        },
+        "FridayUnwind": {
+          "trades": 63,
+          "wins": 30,
+          "win_rate_pct": 47.61904761904761,
+          "net": 297.90799999996335,
+          "pf": 1.521928648890999,
+          "gross_profit": 868.690999999988,
+          "gross_loss": 570.7830000000242,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2026-10-19T15:51:46.388000+00:00",
+                "gross": 111.11,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 3.5496394358146,
+            "deductions": 0.0
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2026-10-19T15:51:46.388000+00:00",
+                "gross": 111.12,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 3.5496394358146,
+            "deductions": 0.0
+          },
+          "retained_skipped": 0,
+          "extra_skipped": 0,
+          "extra_fills": 4,
+          "extra_net": -15.316000000000841
+        },
+        "MonthEndRebalance": {
+          "trades": 66,
+          "wins": 29,
+          "win_rate_pct": 43.93939393939394,
+          "net": 211.98699999996103,
+          "pf": 1.3298448544936377,
+          "gross_profit": 854.6739999999878,
+          "gross_loss": 642.6870000000265,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [],
+            "modeled_cash_received": 0.0,
+            "max_equity_drawdown_pct": 4.42556945572278,
+            "deductions": 0.0
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [],
+            "modeled_cash_received": 0.0,
+            "max_equity_drawdown_pct": 4.42556945572278,
+            "deductions": 0.0
+          },
+          "retained_skipped": 0,
+          "extra_skipped": 0,
+          "extra_fills": 7,
+          "extra_net": -101.23700000000336
+        },
+        "MondayGapAcceptance": {
+          "trades": 67,
+          "wins": 34,
+          "win_rate_pct": 50.74626865671642,
+          "net": 377.2477994868539,
+          "pf": 1.6413706446672653,
+          "gross_profit": 965.437799486878,
+          "gross_loss": 588.1900000000239,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2026-09-17T12:11:13.900000+00:00",
+                "gross": 111.11,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 2.5665739052984193,
+            "deductions": 0.0
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2026-09-17T12:11:13.900000+00:00",
+                "gross": 111.12,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 2.5665739052984193,
+            "deductions": 0.0
+          },
+          "retained_skipped": 2,
+          "extra_skipped": 0,
+          "extra_fills": 10,
+          "extra_net": 126.0077994868897
+        },
+        "LagOneReversal": {
+          "trades": 60,
+          "wins": 29,
+          "win_rate_pct": 48.333333333333336,
+          "net": 311.1869999999643,
+          "pf": 1.5725748729959526,
+          "gross_profit": 854.6739999999878,
+          "gross_loss": 543.4870000000233,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2026-10-19T15:51:46.388000+00:00",
+                "gross": 111.11,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 3.5496394358146,
+            "deductions": 0.0
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2026-10-19T15:51:46.388000+00:00",
+                "gross": 111.12,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 3.5496394358146,
+            "deductions": 0.0
+          },
+          "retained_skipped": 0,
+          "extra_skipped": 1,
+          "extra_fills": 1,
+          "extra_net": -2.036999999999953
+        },
+        "PriorDayExcursion": {
+          "trades": 59,
+          "wins": 29,
+          "win_rate_pct": 49.152542372881356,
+          "net": 313.22399999996424,
+          "pf": 1.5784910887430985,
+          "gross_profit": 854.6739999999879,
+          "gross_loss": 541.4500000000236,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2026-10-19T15:51:46.388000+00:00",
+                "gross": 111.11,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 3.5496394358146,
+            "deductions": 0.0
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2026-10-19T15:51:46.388000+00:00",
+                "gross": 111.12,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 3.5496394358146,
+            "deductions": 0.0
+          },
+          "retained_skipped": 0,
+          "extra_skipped": 0,
+          "extra_fills": 0,
+          "extra_net": 0.0
+        },
+        "CurvedRetracement": {
+          "trades": 127,
+          "wins": 58,
+          "win_rate_pct": 45.66929133858268,
+          "net": 213.912415833477,
+          "pf": 1.1825139870920585,
+          "gross_profit": 1385.9454158335288,
+          "gross_loss": 1172.0330000000527,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2026-08-07T11:03:16.139000+00:00",
+                "gross": 111.11,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 3.501479691864832,
+            "deductions": 50.0722397103006
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2026-08-07T11:03:16.139000+00:00",
+                "gross": 111.12,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 3.501479691864832,
+            "deductions": 50.0722397103006
+          },
+          "retained_skipped": 8,
+          "extra_skipped": 7,
+          "extra_fills": 76,
+          "extra_net": 46.090415833509674
+        },
+        "PlatinumResidual": {
+          "trades": 149,
+          "wins": 78,
+          "win_rate_pct": 52.348993288590606,
+          "net": 861.3935971289549,
+          "pf": 1.6924669718203218,
+          "gross_profit": 2105.3425971290076,
+          "gross_loss": 1243.9490000000533,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2026-08-04T13:23:37.038000+00:00",
+                "gross": 111.11,
+                "modeled_cash": 100.0
+              },
+              {
+                "time": "2026-10-01T17:30:02.571000+00:00",
+                "gross": 111.11,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 200.0,
+            "max_equity_drawdown_pct": 2.5888707524700068,
+            "deductions": 55.517305289999676
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2026-08-04T13:23:37.038000+00:00",
+                "gross": 111.12,
+                "modeled_cash": 100.0
+              },
+              {
+                "time": "2026-10-01T17:30:02.571000+00:00",
+                "gross": 111.12,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 200.0,
+            "max_equity_drawdown_pct": 2.5888707524700068,
+            "deductions": 55.517305289999676
+          },
+          "retained_skipped": 7,
+          "extra_skipped": 14,
+          "extra_fills": 97,
+          "extra_net": 518.2145971289862
+        },
+        "PlatinumPalladium": {
+          "trades": 60,
+          "wins": 30,
+          "win_rate_pct": 50.0,
+          "net": 347.29741098791914,
+          "pf": 1.6414210194623775,
+          "gross_profit": 888.7474109879427,
+          "gross_loss": 541.4500000000234,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2026-09-29T19:59:57.891000+00:00",
+                "gross": 111.11,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 3.5496394358146,
+            "deductions": 0.0
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2026-09-29T19:59:57.891000+00:00",
+                "gross": 111.12,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 3.5496394358146,
+            "deductions": 0.0
+          },
+          "retained_skipped": 0,
+          "extra_skipped": 0,
+          "extra_fills": 1,
+          "extra_net": 34.073410987954816
+        },
+        "OilRiskOff": {
+          "trades": 65,
+          "wins": 30,
+          "win_rate_pct": 46.15384615384615,
+          "net": 259.46299999996035,
+          "pf": 1.4224852841801063,
+          "gross_profit": 873.5979999999868,
+          "gross_loss": 614.1350000000261,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [],
+            "modeled_cash_received": 0.0,
+            "max_equity_drawdown_pct": 3.5746601911376805,
+            "deductions": 0.0
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [],
+            "modeled_cash_received": 0.0,
+            "max_equity_drawdown_pct": 3.5746601911376805,
+            "deductions": 0.0
+          },
+          "retained_skipped": 0,
+          "extra_skipped": 0,
+          "extra_fills": 6,
+          "extra_net": -53.76100000000402
+        },
+        "CrudeBasisShock": {
+          "trades": 82,
+          "wins": 39,
+          "win_rate_pct": 47.5609756097561,
+          "net": 343.055372555138,
+          "pf": 1.455323602601328,
+          "gross_profit": 1096.487372555169,
+          "gross_loss": 753.432000000031,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [],
+            "modeled_cash_received": 0.0,
+            "max_equity_drawdown_pct": 4.038791633517307,
+            "deductions": 44.66013315495791
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [],
+            "modeled_cash_received": 0.0,
+            "max_equity_drawdown_pct": 4.038791633517307,
+            "deductions": 44.66013315495791
+          },
+          "retained_skipped": 0,
+          "extra_skipped": 5,
+          "extra_fills": 23,
+          "extra_net": 29.831372555173697
+        },
+        "CryptoLiquidation": {
+          "trades": 95,
+          "wins": 47,
+          "win_rate_pct": 49.473684210526315,
+          "net": 436.8465111918802,
+          "pf": 1.5065180719947353,
+          "gross_profit": 1299.296511191919,
+          "gross_loss": 862.4500000000396,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2026-08-07T11:03:16.139000+00:00",
+                "gross": 111.11,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 3.005554645909018,
+            "deductions": 0.0
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2026-08-07T11:03:16.139000+00:00",
+                "gross": 111.12,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 3.005554645909018,
+            "deductions": 0.0
+          },
+          "retained_skipped": 0,
+          "extra_skipped": 1,
+          "extra_fills": 36,
+          "extra_net": 123.62251119191595
+        },
+        "EquitySectorDivergence": {
+          "trades": 69,
+          "wins": 35,
+          "win_rate_pct": 50.72463768115942,
+          "net": 330.35774206410946,
+          "pf": 1.5560595215729474,
+          "gross_profit": 924.4627420641347,
+          "gross_loss": 594.1050000000249,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2026-10-13T01:32:02.813000+00:00",
+                "gross": 111.11,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 3.327185995899456,
+            "deductions": 0.0
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2026-10-13T01:32:02.813000+00:00",
+                "gross": 111.12,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 3.327185995899456,
+            "deductions": 0.0
+          },
+          "retained_skipped": 0,
+          "extra_skipped": 1,
+          "extra_fills": 10,
+          "extra_net": 17.133742064145192
+        },
+        "EquityCorrelationFlip": {
+          "trades": 59,
+          "wins": 29,
+          "win_rate_pct": 49.152542372881356,
+          "net": 313.22399999996424,
+          "pf": 1.5784910887430985,
+          "gross_profit": 854.6739999999879,
+          "gross_loss": 541.4500000000236,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2026-10-19T15:51:46.388000+00:00",
+                "gross": 111.11,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 3.5496394358146,
+            "deductions": 0.0
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2026-10-19T15:51:46.388000+00:00",
+                "gross": 111.12,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 3.5496394358146,
+            "deductions": 0.0
+          },
+          "retained_skipped": 0,
+          "extra_skipped": 0,
+          "extra_fills": 0,
+          "extra_net": 0.0
+        }
+      }
+    },
+    "ai": {
+      "funded_start": "2026-03-20",
+      "benchmark": {
+        "trades": 53,
+        "wins": 27,
+        "win_rate_pct": 50.943396226415096,
+        "net": 324.2579999999679,
+        "pf": 1.6835550308829696,
+        "gross_profit": 798.6279999999882,
+        "gross_loss": 474.3700000000201,
+        "standard": {
+          "status": "active",
+          "time": null,
+          "modeled_payouts": [
+            {
+              "time": "2026-10-13T01:32:02.813000+00:00",
+              "gross": 111.11,
+              "modeled_cash": 100.0
+            }
+          ],
+          "modeled_cash_received": 100.0,
+          "max_equity_drawdown_pct": 3.2283808569330543,
+          "deductions": 0.0
+        },
+        "weekly": {
+          "status": "active",
+          "time": null,
+          "modeled_payouts": [
+            {
+              "time": "2026-10-13T01:32:02.813000+00:00",
+              "gross": 111.12,
+              "modeled_cash": 100.0
+            }
+          ],
+          "modeled_cash_received": 100.0,
+          "max_equity_drawdown_pct": 3.2283808569330543,
+          "deductions": 0.0
+        }
+      },
+      "additions": {
+        "SpreadRecovery": {
+          "trades": 53,
+          "wins": 27,
+          "win_rate_pct": 50.943396226415096,
+          "net": 324.257999999968,
+          "pf": 1.683555030882969,
+          "gross_profit": 798.6279999999882,
+          "gross_loss": 474.37000000002035,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2026-10-13T01:32:02.813000+00:00",
+                "gross": 111.11,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 3.2283808569330543,
+            "deductions": 0.0
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2026-10-13T01:32:02.813000+00:00",
+                "gross": 111.12,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 3.2283808569330543,
+            "deductions": 0.0
+          },
+          "retained_skipped": 0,
+          "extra_skipped": 0,
+          "extra_fills": 0,
+          "extra_net": 0.0
+        },
+        "SemivarianceRotation": {
+          "trades": 112,
+          "wins": 49,
+          "win_rate_pct": 43.75,
+          "net": 185.75650647342877,
+          "pf": 1.1677898996036593,
+          "gross_profit": 1292.834506473476,
+          "gross_loss": 1107.078000000048,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [],
+            "modeled_cash_received": 0.0,
+            "max_equity_drawdown_pct": 4.1322503348708555,
+            "deductions": 44.003615444471215
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [],
+            "modeled_cash_received": 0.0,
+            "max_equity_drawdown_pct": 4.1322503348708555,
+            "deductions": 44.003615444471215
+          },
+          "retained_skipped": 5,
+          "extra_skipped": 5,
+          "extra_fills": 64,
+          "extra_net": -149.15949352654226
+        },
+        "MinuteBreadthDivergence": {
+          "trades": 61,
+          "wins": 30,
+          "win_rate_pct": 49.18032786885246,
+          "net": 275.769999999962,
+          "pf": 1.4978013487948036,
+          "gross_profit": 829.7459999999865,
+          "gross_loss": 553.9760000000242,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [],
+            "modeled_cash_received": 0.0,
+            "max_equity_drawdown_pct": 3.7083878626300706,
+            "deductions": 0.0
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [],
+            "modeled_cash_received": 0.0,
+            "max_equity_drawdown_pct": 3.7083878626300706,
+            "deductions": 0.0
+          },
+          "retained_skipped": 0,
+          "extra_skipped": 2,
+          "extra_fills": 8,
+          "extra_net": -48.488000000006
+        },
+        "FridayUnwind": {
+          "trades": 57,
+          "wins": 28,
+          "win_rate_pct": 49.122807017543856,
+          "net": 308.9419999999672,
+          "pf": 1.6133415921683099,
+          "gross_profit": 812.6449999999884,
+          "gross_loss": 503.7030000000212,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2026-10-19T15:51:46.388000+00:00",
+                "gross": 111.11,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 3.2283808569330543,
+            "deductions": 0.0
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2026-10-19T15:51:46.388000+00:00",
+                "gross": 111.12,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 3.2283808569330543,
+            "deductions": 0.0
+          },
+          "retained_skipped": 0,
+          "extra_skipped": 0,
+          "extra_fills": 4,
+          "extra_net": -15.316000000000841
+        },
+        "MonthEndRebalance": {
+          "trades": 60,
+          "wins": 27,
+          "win_rate_pct": 45.0,
+          "net": 223.02099999996472,
+          "pf": 1.3874535924683955,
+          "gross_profit": 798.6279999999882,
+          "gross_loss": 575.6070000000234,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [],
+            "modeled_cash_received": 0.0,
+            "max_equity_drawdown_pct": 4.105064978347161,
+            "deductions": 0.0
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [],
+            "modeled_cash_received": 0.0,
+            "max_equity_drawdown_pct": 4.105064978347161,
+            "deductions": 0.0
+          },
+          "retained_skipped": 0,
+          "extra_skipped": 0,
+          "extra_fills": 7,
+          "extra_net": -101.23700000000336
+        },
+        "MondayGapAcceptance": {
+          "trades": 61,
+          "wins": 32,
+          "win_rate_pct": 52.459016393442624,
+          "net": 388.28179948685755,
+          "pf": 1.745105255103226,
+          "gross_profit": 909.3917994868784,
+          "gross_loss": 521.1100000000208,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2026-09-17T12:11:13.900000+00:00",
+                "gross": 111.11,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 2.2928034360495775,
+            "deductions": 0.0
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2026-09-17T12:11:13.900000+00:00",
+                "gross": 111.12,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 2.2928034360495775,
+            "deductions": 0.0
+          },
+          "retained_skipped": 2,
+          "extra_skipped": 0,
+          "extra_fills": 10,
+          "extra_net": 126.0077994868897
+        },
+        "LagOneReversal": {
+          "trades": 54,
+          "wins": 27,
+          "win_rate_pct": 50.0,
+          "net": 322.22099999996794,
+          "pf": 1.676356560671767,
+          "gross_profit": 798.6279999999882,
+          "gross_loss": 476.4070000000201,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2026-10-13T01:32:02.813000+00:00",
+                "gross": 111.11,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 3.2283808569330543,
+            "deductions": 0.0
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2026-10-13T01:32:02.813000+00:00",
+                "gross": 111.12,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 3.2283808569330543,
+            "deductions": 0.0
+          },
+          "retained_skipped": 0,
+          "extra_skipped": 1,
+          "extra_fills": 1,
+          "extra_net": -2.036999999999953
+        },
+        "PriorDayExcursion": {
+          "trades": 53,
+          "wins": 27,
+          "win_rate_pct": 50.943396226415096,
+          "net": 324.257999999968,
+          "pf": 1.683555030882969,
+          "gross_profit": 798.6279999999882,
+          "gross_loss": 474.37000000002035,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2026-10-13T01:32:02.813000+00:00",
+                "gross": 111.11,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 3.2283808569330543,
+            "deductions": 0.0
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2026-10-13T01:32:02.813000+00:00",
+                "gross": 111.12,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 3.2283808569330543,
+            "deductions": 0.0
+          },
+          "retained_skipped": 0,
+          "extra_skipped": 0,
+          "extra_fills": 0,
+          "extra_net": 0.0
+        },
+        "CurvedRetracement": {
+          "trades": 121,
+          "wins": 56,
+          "win_rate_pct": 46.28099173553719,
+          "net": 224.94641583348064,
+          "pf": 1.2035800761059252,
+          "gross_profit": 1329.8994158335295,
+          "gross_loss": 1104.953000000049,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2026-09-17T12:11:13.900000+00:00",
+                "gross": 111.11,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 3.1822371632618633,
+            "deductions": 50.0722397103006
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2026-09-17T12:11:13.900000+00:00",
+                "gross": 111.12,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 3.1822371632618633,
+            "deductions": 50.0722397103006
+          },
+          "retained_skipped": 8,
+          "extra_skipped": 7,
+          "extra_fills": 76,
+          "extra_net": 46.090415833509674
+        },
+        "PlatinumResidual": {
+          "trades": 145,
+          "wins": 77,
+          "win_rate_pct": 53.103448275862064,
+          "net": 874.7758517683551,
+          "pf": 1.728366834387988,
+          "gross_profit": 2075.785851768405,
+          "gross_loss": 1201.0100000000505,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2026-08-04T13:23:37.038000+00:00",
+                "gross": 111.11,
+                "modeled_cash": 100.0
+              },
+              {
+                "time": "2026-09-30T13:32:43.031000+00:00",
+                "gross": 111.11,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 200.0,
+            "max_equity_drawdown_pct": 2.60264244738494,
+            "deductions": 55.517305289999676
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2026-08-04T13:23:37.038000+00:00",
+                "gross": 111.12,
+                "modeled_cash": 100.0
+              },
+              {
+                "time": "2026-09-30T13:32:43.031000+00:00",
+                "gross": 111.12,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 200.0,
+            "max_equity_drawdown_pct": 2.60264244738494,
+            "deductions": 55.517305289999676
+          },
+          "retained_skipped": 6,
+          "extra_skipped": 13,
+          "extra_fills": 98,
+          "extra_net": 544.7038517683836
+        },
+        "PlatinumPalladium": {
+          "trades": 54,
+          "wins": 28,
+          "win_rate_pct": 51.85185185185185,
+          "net": 358.33141098792277,
+          "pf": 1.7553837953241305,
+          "gross_profit": 832.7014109879431,
+          "gross_loss": 474.3700000000201,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2026-10-13T01:32:02.813000+00:00",
+                "gross": 111.11,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 3.2283808569330543,
+            "deductions": 0.0
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2026-10-13T01:32:02.813000+00:00",
+                "gross": 111.12,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 3.2283808569330543,
+            "deductions": 0.0
+          },
+          "retained_skipped": 0,
+          "extra_skipped": 0,
+          "extra_fills": 1,
+          "extra_net": 34.073410987954816
+        },
+        "OilRiskOff": {
+          "trades": 59,
+          "wins": 28,
+          "win_rate_pct": 47.45762711864407,
+          "net": 270.49699999996403,
+          "pf": 1.4944603376259293,
+          "gross_profit": 817.5519999999872,
+          "gross_loss": 547.055000000023,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [],
+            "modeled_cash_received": 0.0,
+            "max_equity_drawdown_pct": 3.251661227077507,
+            "deductions": 0.0
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [],
+            "modeled_cash_received": 0.0,
+            "max_equity_drawdown_pct": 3.251661227077507,
+            "deductions": 0.0
+          },
+          "retained_skipped": 0,
+          "extra_skipped": 0,
+          "extra_fills": 6,
+          "extra_net": -53.76100000000402
+        },
+        "CrudeBasisShock": {
+          "trades": 76,
+          "wins": 37,
+          "win_rate_pct": 48.68421052631579,
+          "net": 354.0893725551417,
+          "pf": 1.5159005474670835,
+          "gross_profit": 1040.4413725551697,
+          "gross_loss": 686.3520000000277,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [],
+            "modeled_cash_received": 0.0,
+            "max_equity_drawdown_pct": 3.789955851210272,
+            "deductions": 44.66013315495791
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [],
+            "modeled_cash_received": 0.0,
+            "max_equity_drawdown_pct": 3.789955851210272,
+            "deductions": 44.66013315495791
+          },
+          "retained_skipped": 0,
+          "extra_skipped": 5,
+          "extra_fills": 23,
+          "extra_net": 29.831372555173697
+        },
+        "CryptoLiquidation": {
+          "trades": 89,
+          "wins": 45,
+          "win_rate_pct": 50.56179775280899,
+          "net": 447.88051119188407,
+          "pf": 1.5631096360082266,
+          "gross_profit": 1243.2505111919197,
+          "gross_loss": 795.3700000000362,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2026-08-07T11:03:16.139000+00:00",
+                "gross": 111.11,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 3.007793993462037,
+            "deductions": 0.0
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2026-08-07T11:03:16.139000+00:00",
+                "gross": 111.12,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 3.007793993462037,
+            "deductions": 0.0
+          },
+          "retained_skipped": 0,
+          "extra_skipped": 1,
+          "extra_fills": 36,
+          "extra_net": 123.62251119191595
+        },
+        "EquitySectorDivergence": {
+          "trades": 63,
+          "wins": 33,
+          "win_rate_pct": 52.38095238095239,
+          "net": 341.3917420641131,
+          "pf": 1.6477714379092057,
+          "gross_profit": 868.4167420641351,
+          "gross_loss": 527.0250000000218,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2026-10-13T01:32:02.813000+00:00",
+                "gross": 111.11,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 3.007638006265135,
+            "deductions": 0.0
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2026-10-13T01:32:02.813000+00:00",
+                "gross": 111.12,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 3.007638006265135,
+            "deductions": 0.0
+          },
+          "retained_skipped": 0,
+          "extra_skipped": 1,
+          "extra_fills": 10,
+          "extra_net": 17.133742064145192
+        },
+        "EquityCorrelationFlip": {
+          "trades": 53,
+          "wins": 27,
+          "win_rate_pct": 50.943396226415096,
+          "net": 324.257999999968,
+          "pf": 1.683555030882969,
+          "gross_profit": 798.6279999999882,
+          "gross_loss": 474.37000000002035,
+          "standard": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2026-10-13T01:32:02.813000+00:00",
+                "gross": 111.11,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 3.2283808569330543,
+            "deductions": 0.0
+          },
+          "weekly": {
+            "status": "active",
+            "time": null,
+            "modeled_payouts": [
+              {
+                "time": "2026-10-13T01:32:02.813000+00:00",
+                "gross": 111.12,
+                "modeled_cash": 100.0
+              }
+            ],
+            "modeled_cash_received": 100.0,
+            "max_equity_drawdown_pct": 3.2283808569330543,
+            "deductions": 0.0
+          },
+          "retained_skipped": 0,
+          "extra_skipped": 0,
+          "extra_fills": 0,
+          "extra_net": 0.0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,289 @@
+{
+  "2025": {
+    "baseline_gates": {
+      "2025-07": {
+        "gross_ever": false,
+        "days_ever": false,
+        "consistency_ever": false,
+        "all_together": false
+      },
+      "2025-08": {
+        "gross_ever": false,
+        "days_ever": false,
+        "consistency_ever": false,
+        "all_together": false
+      },
+      "2025-09": {
+        "gross_ever": false,
+        "days_ever": false,
+        "consistency_ever": false,
+        "all_together": false
+      },
+      "2025-10": {
+        "gross_ever": false,
+        "days_ever": true,
+        "consistency_ever": false,
+        "all_together": false
+      },
+      "2025-11": {
+        "gross_ever": false,
+        "days_ever": true,
+        "consistency_ever": false,
+        "all_together": false
+      },
+      "2025-12": {
+        "gross_ever": false,
+        "days_ever": true,
+        "consistency_ever": false,
+        "all_together": false
+      }
+    },
+    "revised": {
+      "trades": 128,
+      "wins": 57,
+      "win_rate_pct": 44.53125,
+      "net": -83.3170000000191,
+      "pf": 0.8898385200914203,
+      "gross_profit": 672.9999999999945,
+      "gross_loss": 756.3170000000133,
+      "average_win": 11.807017543859553,
+      "average_loss": -10.652352112676244,
+      "expectancy": -0.6509140625001493,
+      "worst_trade": -24.01400000000118,
+      "net_without_best": -113.25700000001856,
+      "sortino": -0.07560242568117803,
+      "name": "RetainedStructureResearch_2025_portfolio_funded_combined_mask5_phase_split_MonthlyEqualRisk",
+      "phase": "funded",
+      "start": "2025-07-03T00:00:00+00:00",
+      "end_exclusive": "2026-01-01T00:00:00+00:00",
+      "unrestricted": {
+        "status": "active",
+        "time": null,
+        "entries": 128,
+        "closes": 128,
+        "balance": 4916.68299999998,
+        "equity": 4916.68299999998,
+        "minimum_equity": 4850.542999999995,
+        "first_trade": "2025-07-03T07:15:00.035000+00:00",
+        "payout_anchor": 5000.0,
+        "next_payout_window": null,
+        "max_equity_drawdown_usd": 165.74300000000494,
+        "max_equity_drawdown_pct": 3.304097892345152,
+        "max_floating_loss": 23.994000000000597,
+        "max_used_margin_to_equity": 0.009151669945362314,
+        "overnight_resets": 0,
+        "peak_equity": 5016.286,
+        "rule_events": [],
+        "protector_strikes": 0,
+        "qualifying_days": 2,
+        "deductions": 0.0,
+        "modeled_payouts": [],
+        "modeled_cash_received": 0.0
+      },
+      "atlas": {
+        "status": "active",
+        "time": null,
+        "entries": 128,
+        "closes": 128,
+        "balance": 4916.68299999998,
+        "equity": 4916.68299999998,
+        "minimum_equity": 4850.542999999995,
+        "first_trade": "2025-07-03T07:15:00.035000+00:00",
+        "payout_anchor": 5000.0,
+        "next_payout_window": "2025-07-17T00:00:00+00:00",
+        "max_equity_drawdown_usd": 165.74300000000494,
+        "max_equity_drawdown_pct": 3.304097892345152,
+        "max_floating_loss": 23.994000000000597,
+        "max_used_margin_to_equity": 0.018303339890724628,
+        "overnight_resets": 0,
+        "peak_equity": 5016.286,
+        "rule_events": [],
+        "protector_strikes": 0,
+        "qualifying_days": 2,
+        "deductions": 0.0,
+        "modeled_payouts": [],
+        "modeled_cash_received": 0.0
+      },
+      "news_coverage": "Selected USD releases only; historical Atlas all-currency restrictions unverified.",
+      "payout_assumption": "Request USD 100 cash while flat, normal 90% split (50% after first Protector), immediate settlement and verified KYC assumed; no real payments.",
+      "native_net": -74.74000000000001,
+      "selection": {
+        "decisions": 848,
+        "unexpected_retained_signals": 0,
+        "retained_candidates": 0,
+        "model_vetoes": 0,
+        "new_candidates_chosen": 132,
+        "new_fills": 128
+      },
+      "next_funded_start": null,
+      "payout_schedule": "Optional Access weekly add-on scenario, first 14 days and then every 7.",
+      "by_strategy": {
+        "STRUCTURE_FAILED_BREAK": {
+          "trades": 128,
+          "wins": 57,
+          "win_rate_pct": 44.53125,
+          "net": -83.3170000000191,
+          "pf": 0.8898385200914203,
+          "gross_profit": 672.9999999999945,
+          "gross_loss": 756.3170000000133,
+          "average_win": 11.807017543859553,
+          "average_loss": -10.652352112676244,
+          "expectancy": -0.6509140625001493,
+          "worst_trade": -24.01400000000118,
+          "net_without_best": -113.25700000001856,
+          "sortino": -0.07560242568117803
+        }
+      }
+    }
+  },
+  "2026": {
+    "baseline_gates": {
+      "2026-05": {
+        "gross_ever": false,
+        "days_ever": true,
+        "consistency_ever": false,
+        "all_together": false
+      },
+      "2026-06": {
+        "gross_ever": true,
+        "days_ever": true,
+        "consistency_ever": true,
+        "all_together": true
+      },
+      "2026-07": {
+        "gross_ever": false,
+        "days_ever": true,
+        "consistency_ever": false,
+        "all_together": false
+      },
+      "2026-08": {
+        "gross_ever": false,
+        "days_ever": true,
+        "consistency_ever": false,
+        "all_together": false
+      },
+      "2026-09": {
+        "gross_ever": false,
+        "days_ever": true,
+        "consistency_ever": false,
+        "all_together": false
+      },
+      "2026-10": {
+        "gross_ever": false,
+        "days_ever": true,
+        "consistency_ever": false,
+        "all_together": false
+      }
+    },
+    "revised": {
+      "trades": 134,
+      "wins": 70,
+      "win_rate_pct": 52.23880597014925,
+      "net": 76.21999999994121,
+      "pf": 1.076762944305007,
+      "gross_profit": 1069.1469999999808,
+      "gross_loss": 992.9270000000399,
+      "average_win": 15.273528571428297,
+      "average_loss": -15.514484375000624,
+      "expectancy": 0.568805970148815,
+      "worst_trade": -24.645000000000582,
+      "net_without_best": 52.289999999941514,
+      "sortino": 0.052229335981411516,
+      "name": "RetainedStructureResearch_2026_portfolio_funded_combined_mask5_phase_split_MonthlyEqualRisk",
+      "phase": "funded",
+      "start": "2026-04-28T00:00:00+00:00",
+      "end_exclusive": "2026-11-01T00:00:00+00:00",
+      "unrestricted": {
+        "status": "active",
+        "time": null,
+        "entries": 134,
+        "closes": 134,
+        "balance": 5076.219999999954,
+        "equity": 5076.219999999954,
+        "minimum_equity": 4873.943999999986,
+        "first_trade": "2026-04-28T08:30:00.024000+00:00",
+        "payout_anchor": 5000.0,
+        "next_payout_window": null,
+        "max_equity_drawdown_usd": 164.91300000001138,
+        "max_equity_drawdown_pct": 3.2728255634166934,
+        "max_floating_loss": 24.625,
+        "max_used_margin_to_equity": 0.009564570958056746,
+        "overnight_resets": 0,
+        "peak_equity": 5139.29699999997,
+        "rule_events": [],
+        "protector_strikes": 0,
+        "qualifying_days": 0,
+        "deductions": 0.0,
+        "modeled_payouts": [],
+        "modeled_cash_received": 0.0
+      },
+      "atlas": {
+        "status": "active",
+        "time": null,
+        "entries": 134,
+        "closes": 134,
+        "balance": 5038.859999999954,
+        "equity": 5038.859999999954,
+        "minimum_equity": 4873.943999999986,
+        "first_trade": "2026-04-28T08:30:00.024000+00:00",
+        "payout_anchor": 5000.0,
+        "next_payout_window": "2026-05-12T00:00:00+00:00",
+        "max_equity_drawdown_usd": 164.91300000001138,
+        "max_equity_drawdown_pct": 3.2728255634166934,
+        "max_floating_loss": 24.625,
+        "max_used_margin_to_equity": 0.019129141916113493,
+        "overnight_resets": 0,
+        "peak_equity": 5115.36699999997,
+        "rule_events": [
+          {
+            "time": "2026-06-25T12:30:42.542000+00:00",
+            "event": "profit_deduction",
+            "amount": 23.92999999999969,
+            "ticket": 86
+          },
+          {
+            "time": "2026-10-14T12:30:02.097000+00:00",
+            "event": "profit_deduction",
+            "amount": 13.430000000000145,
+            "ticket": 244
+          }
+        ],
+        "protector_strikes": 0,
+        "qualifying_days": 0,
+        "deductions": 37.359999999999836,
+        "modeled_payouts": [],
+        "modeled_cash_received": 0.0
+      },
+      "news_coverage": "Selected USD releases only; historical Atlas all-currency restrictions unverified.",
+      "payout_assumption": "Request USD 100 cash while flat, normal 90% split (50% after first Protector), immediate settlement and verified KYC assumed; no real payments.",
+      "native_net": 84.76000000000002,
+      "selection": {
+        "decisions": 1078,
+        "unexpected_retained_signals": 0,
+        "retained_candidates": 0,
+        "model_vetoes": 0,
+        "new_candidates_chosen": 134,
+        "new_fills": 134
+      },
+      "next_funded_start": null,
+      "payout_schedule": "Optional Access weekly add-on scenario, first 14 days and then every 7.",
+      "by_strategy": {
+        "STRUCTURE_FAILED_BREAK": {
+          "trades": 134,
+          "wins": 70,
+          "win_rate_pct": 52.23880597014925,
+          "net": 76.21999999994121,
+          "pf": 1.076762944305007,
+          "gross_profit": 1069.1469999999808,
+          "gross_loss": 992.9270000000399,
+          "average_win": 15.273528571428297,
+          "average_loss": -15.514484375000624,
+          "expectancy": 0.568805970148815,
+          "worst_trade": -24.645000000000582,
+          "net_without_best": 52.289999999941514,
+          "sortino": 0.052229335981411516
+        }
+      }
+    }
+  }
+}

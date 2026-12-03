@@ -1,0 +1,1102 @@
+{
+  "notes": [
+    "The 2023 model used 2022 outcomes, 2024 used 2023, and 2025-2026 used the frozen 2024 model.",
+    "Only results from identical dates enter each paired five-calendar-day block bootstrap.",
+    "Monte Carlo ranges resample matched historical closed P&L. They do not predict payouts or intraday breaches.",
+    "Native 2026 tick count 88,131,354, November 7,652,851. Last archived quote Nov 27 at 19:44:59.483 UTC. Sunday reopening had not happened.",
+    "Modeled Atlas news coverage is limited to recorded releases and verified supplemental November USD events."
+  ],
+  "summaries": {
+    "2023_eval_rules": {
+      "phase": "evaluation",
+      "start": "2023-01-01",
+      "end_exclusive": "2024-01-01",
+      "trades": 107,
+      "net": -122.85799999999129,
+      "pf": 0.7831203219884327,
+      "win_rate": 32.71028037383177,
+      "max_equity_drawdown_pct": 4.571161638311941,
+      "calmar": -0.5378987483690404,
+      "net_without_best": -144.09199999999137,
+      "net_without_top_three": -181.3959999999918,
+      "status": "active",
+      "stop_or_pass_time": null,
+      "payout": 0.0,
+      "payouts": [],
+      "deductions": 0.0,
+      "ending_balance": 4877.142000000016,
+      "by_strategy": {
+        "ASIAN_RANGE_FILTERED_V6": {
+          "sum": -98.68,
+          "count": 38
+        },
+        "LONDON_MOMENTUM_TIGHT_V6": {
+          "sum": -24.17,
+          "count": 69
+        }
+      },
+      "rule_events": [],
+      "native_candidate_reconciliation": null
+    },
+    "2023_eval_ai": {
+      "phase": "evaluation",
+      "start": "2023-01-01",
+      "end_exclusive": "2024-01-01",
+      "trades": 68,
+      "net": -35.17999999999418,
+      "pf": 0.90339782631381,
+      "win_rate": 38.23529411764706,
+      "max_equity_drawdown_pct": 2.8591867762510783,
+      "calmar": -0.2462519143967648,
+      "net_without_best": -56.41399999999427,
+      "net_without_top_three": -93.36999999999472,
+      "status": "active",
+      "stop_or_pass_time": null,
+      "payout": 0.0,
+      "payouts": [],
+      "deductions": 0.0,
+      "ending_balance": 4964.820000000011,
+      "by_strategy": {
+        "ASIAN_RANGE_FILTERED_V6": {
+          "sum": -91.73,
+          "count": 37
+        },
+        "LONDON_MOMENTUM_TIGHT_V6": {
+          "sum": 56.55,
+          "count": 31
+        }
+      },
+      "rule_events": [],
+      "native_candidate_reconciliation": {
+        "decisions": 108,
+        "unexpected_retained_signals": 0,
+        "retained_candidates": 108,
+        "model_vetoes": 38,
+        "new_candidates_chosen": 0,
+        "new_fills": 0
+      }
+    },
+    "2024_eval_rules": {
+      "phase": "evaluation",
+      "start": "2024-01-01",
+      "end_exclusive": "2025-01-01",
+      "trades": 115,
+      "net": -21.056999999997398,
+      "pf": 0.9750891995230102,
+      "win_rate": 34.78260869565217,
+      "max_equity_drawdown_pct": 1.696416621326914,
+      "calmar": -0.06420615137991306,
+      "net_without_best": -76.87499999999733,
+      "net_without_top_three": -163.2749999999964,
+      "status": "passed",
+      "stop_or_pass_time": "2024-05-02T18:38:25.777+05:30",
+      "payout": 0.0,
+      "payouts": [],
+      "deductions": 0.0,
+      "ending_balance": 5172.946000000007,
+      "by_strategy": {
+        "ASIAN_RANGE_FILTERED_V6": {
+          "sum": 30.65,
+          "count": 41
+        },
+        "LONDON_MOMENTUM_TIGHT_V6": {
+          "sum": -51.71,
+          "count": 74
+        }
+      },
+      "rule_events": [
+        {
+          "time": "2024-05-02T18:38:25.777+05:30",
+          "event": "passed",
+          "equity": 5172.946,
+          "balance": 5172.946,
+          "midnight_equity": 5128.66,
+          "peak": 5172.946
+        }
+      ],
+      "native_candidate_reconciliation": null
+    },
+    "2024_eval_ai": {
+      "phase": "evaluation",
+      "start": "2024-01-01",
+      "end_exclusive": "2025-01-01",
+      "trades": 80,
+      "net": -38.862999999996354,
+      "pf": 0.9309958487068544,
+      "win_rate": 35.0,
+      "max_equity_drawdown_pct": 1.1441250470510673,
+      "calmar": -0.15008937426451885,
+      "net_without_best": -73.31299999999588,
+      "net_without_top_three": -128.21499999999534,
+      "status": "passed",
+      "stop_or_pass_time": "2024-05-02T15:05:44.759+05:30",
+      "payout": 0.0,
+      "payouts": [],
+      "deductions": 0.0,
+      "ending_balance": 5156.084000000006,
+      "by_strategy": {
+        "ASIAN_RANGE_FILTERED_V6": {
+          "sum": -6.77,
+          "count": 30
+        },
+        "LONDON_MOMENTUM_TIGHT_V6": {
+          "sum": -32.09,
+          "count": 50
+        }
+      },
+      "rule_events": [
+        {
+          "time": "2024-05-02T15:05:44.759+05:30",
+          "event": "passed",
+          "equity": 5156.084,
+          "balance": 5156.084,
+          "midnight_equity": 5136.362,
+          "peak": 5156.084
+        }
+      ],
+      "native_candidate_reconciliation": {
+        "decisions": 115,
+        "unexpected_retained_signals": 0,
+        "retained_candidates": 115,
+        "model_vetoes": 35,
+        "new_candidates_chosen": 0,
+        "new_fills": 0
+      }
+    },
+    "2024_funded_rules": {
+      "phase": "funded",
+      "start": "2024-05-03",
+      "end_exclusive": "2025-01-01",
+      "trades": 76,
+      "net": -125.46849999999921,
+      "pf": 0.6225886988825218,
+      "win_rate": 26.31578947368421,
+      "max_equity_drawdown_pct": 3.5725622964414896,
+      "calmar": -1.1126386407971973,
+      "net_without_best": -151.44349999999898,
+      "net_without_top_three": -177.45849999999902,
+      "status": "active",
+      "stop_or_pass_time": null,
+      "payout": 0.0,
+      "payouts": [],
+      "deductions": 10.215999999999749,
+      "ending_balance": 4864.315499999995,
+      "by_strategy": {
+        "ASIAN_RANGE_FILTERED_V6": {
+          "sum": -13.95,
+          "count": 28
+        },
+        "LONDON_MOMENTUM_TIGHT_V6": {
+          "sum": -111.52,
+          "count": 48
+        }
+      },
+      "rule_events": [
+        {
+          "time": "2024-10-10T18:00:01.193+05:30",
+          "event": "profit_deduction",
+          "amount": 10.215999999999749,
+          "ticket": 114
+        }
+      ],
+      "native_candidate_reconciliation": null
+    },
+    "2024_funded_ai": {
+      "phase": "funded",
+      "start": "2024-05-03",
+      "end_exclusive": "2025-01-01",
+      "trades": 50,
+      "net": -115.29849999999854,
+      "pf": 0.48175791082344777,
+      "win_rate": 22.0,
+      "max_equity_drawdown_pct": 2.7220108702169457,
+      "calmar": -1.2659353335858332,
+      "net_without_best": -128.40649999999857,
+      "net_without_top_three": -153.22199999999842,
+      "status": "active",
+      "stop_or_pass_time": null,
+      "payout": 0.0,
+      "payouts": [],
+      "deductions": 0.0,
+      "ending_balance": 4884.7014999999965,
+      "by_strategy": {
+        "ASIAN_RANGE_FILTERED_V6": {
+          "sum": -33.05,
+          "count": 20
+        },
+        "LONDON_MOMENTUM_TIGHT_V6": {
+          "sum": -82.24,
+          "count": 30
+        }
+      },
+      "rule_events": [],
+      "native_candidate_reconciliation": {
+        "decisions": 80,
+        "unexpected_retained_signals": 0,
+        "retained_candidates": 80,
+        "model_vetoes": 28,
+        "new_candidates_chosen": 0,
+        "new_fills": 0
+      }
+    },
+    "2025_eval_rules": {
+      "phase": "evaluation",
+      "start": "2025-01-01",
+      "end_exclusive": "2026-01-01",
+      "trades": 114,
+      "net": 914.9289999999796,
+      "pf": 1.7535514382006654,
+      "win_rate": 46.49122807017544,
+      "max_equity_drawdown_pct": 2.104970948138701,
+      "calmar": 4.30500564508943,
+      "net_without_best": 790.8089999999809,
+      "net_without_top_three": 582.1409999999819,
+      "status": "passed",
+      "stop_or_pass_time": "2025-04-28T20:02:55.903+05:30",
+      "payout": 0.0,
+      "payouts": [],
+      "deductions": 0.0,
+      "ending_balance": 5161.970000000007,
+      "by_strategy": {
+        "ASIAN_RANGE_FILTERED_V6": {
+          "sum": 548.11,
+          "count": 47
+        },
+        "LONDON_MOMENTUM_TIGHT_V6": {
+          "sum": 366.81,
+          "count": 67
+        }
+      },
+      "rule_events": [
+        {
+          "time": "2025-04-28T20:02:55.903+05:30",
+          "event": "passed",
+          "equity": 5161.97,
+          "balance": 5161.97,
+          "midnight_equity": 5116.796,
+          "peak": 5161.97
+        }
+      ],
+      "native_candidate_reconciliation": null
+    },
+    "2025_eval_ai": {
+      "phase": "evaluation",
+      "start": "2025-01-01",
+      "end_exclusive": "2026-01-01",
+      "trades": 79,
+      "net": 919.1489999999917,
+      "pf": 2.048146484089897,
+      "win_rate": 49.36708860759494,
+      "max_equity_drawdown_pct": 1.908945075861894,
+      "calmar": 6.689861251008755,
+      "net_without_best": 795.028999999993,
+      "net_without_top_three": 586.360999999994,
+      "status": "passed",
+      "stop_or_pass_time": "2025-06-02T19:48:58.872+05:30",
+      "payout": 0.0,
+      "payouts": [],
+      "deductions": 0.0,
+      "ending_balance": 5172.450000000009,
+      "by_strategy": {
+        "ASIAN_RANGE_FILTERED_V6": {
+          "sum": 497.27,
+          "count": 37
+        },
+        "LONDON_MOMENTUM_TIGHT_V6": {
+          "sum": 421.88,
+          "count": 42
+        }
+      },
+      "rule_events": [
+        {
+          "time": "2025-06-02T19:48:58.872+05:30",
+          "event": "passed",
+          "equity": 5172.45,
+          "balance": 5172.45,
+          "midnight_equity": 5097.092,
+          "peak": 5172.45
+        }
+      ],
+      "native_candidate_reconciliation": {
+        "decisions": 117,
+        "unexpected_retained_signals": 0,
+        "retained_candidates": 117,
+        "model_vetoes": 38,
+        "new_candidates_chosen": 0,
+        "new_fills": 0
+      }
+    },
+    "2025_funded_rules": {
+      "phase": "funded",
+      "start": "2025-04-29",
+      "end_exclusive": "2026-01-01",
+      "trades": 80,
+      "net": 345.461499999991,
+      "pf": 1.7520315823157857,
+      "win_rate": 46.25,
+      "max_equity_drawdown_pct": 1.7696483464027408,
+      "calmar": 6.008050202293039,
+      "net_without_best": 285.95549999999173,
+      "net_without_top_three": 198.50649999999152,
+      "status": "active",
+      "stop_or_pass_time": null,
+      "payout": 100.0,
+      "payouts": [
+        {
+          "time": "2025-10-28T14:06:37.373+05:30",
+          "gross": 111.12,
+          "modeled_cash": 100.0
+        }
+      ],
+      "deductions": 14.084000000000142,
+      "ending_balance": 5220.257499999991,
+      "by_strategy": {
+        "ASIAN_RANGE_FILTERED_V6": {
+          "sum": 217.4,
+          "count": 36
+        },
+        "LONDON_MOMENTUM_TIGHT_V6": {
+          "sum": 128.07,
+          "count": 44
+        }
+      },
+      "rule_events": [
+        {
+          "time": "2025-09-05T18:00:02.225+05:30",
+          "event": "profit_deduction",
+          "amount": 14.084000000000142,
+          "ticket": 84
+        }
+      ],
+      "native_candidate_reconciliation": null
+    },
+    "2025_funded_ai": {
+      "phase": "funded",
+      "start": "2025-06-03",
+      "end_exclusive": "2026-01-01",
+      "trades": 48,
+      "net": 322.51049999999657,
+      "pf": 2.15191783610794,
+      "win_rate": 50.0,
+      "max_equity_drawdown_pct": 1.5664182393436206,
+      "calmar": 7.4337069780041265,
+      "net_without_best": 263.0044999999973,
+      "net_without_top_three": 175.55549999999707,
+      "status": "active",
+      "stop_or_pass_time": null,
+      "payout": 100.0,
+      "payouts": [
+        {
+          "time": "2025-11-14T18:43:57.904+05:30",
+          "gross": 111.12,
+          "modeled_cash": 100.0
+        }
+      ],
+      "deductions": 14.084000000000142,
+      "ending_balance": 5197.306499999998,
+      "by_strategy": {
+        "ASIAN_RANGE_FILTERED_V6": {
+          "sum": 137.11,
+          "count": 23
+        },
+        "LONDON_MOMENTUM_TIGHT_V6": {
+          "sum": 185.4,
+          "count": 25
+        }
+      },
+      "rule_events": [
+        {
+          "time": "2025-09-05T18:00:02.225+05:30",
+          "event": "profit_deduction",
+          "amount": 14.084000000000142,
+          "ticket": 42
+        }
+      ],
+      "native_candidate_reconciliation": {
+        "decisions": 78,
+        "unexpected_retained_signals": 0,
+        "retained_candidates": 78,
+        "model_vetoes": 28,
+        "new_candidates_chosen": 0,
+        "new_fills": 0
+      }
+    },
+    "2026_eval_rules": {
+      "phase": "evaluation",
+      "start": "2026-01-01",
+      "end_exclusive": "2026-11-30",
+      "trades": 86,
+      "net": 1248.5799999998983,
+      "pf": 1.7911377967922135,
+      "win_rate": 50.0,
+      "max_equity_drawdown_pct": 4.453315272690207,
+      "calmar": 4.245084391912216,
+      "net_without_best": 1060.5979999998985,
+      "net_without_top_three": 829.6819999999036,
+      "status": "passed",
+      "stop_or_pass_time": "2026-03-19T18:31:56.865+05:30",
+      "payout": 0.0,
+      "payouts": [],
+      "deductions": 0.0,
+      "ending_balance": 5317.565999999979,
+      "by_strategy": {
+        "ASIAN_RANGE_FILTERED_V6": {
+          "sum": 456.17,
+          "count": 30
+        },
+        "LONDON_MOMENTUM_TIGHT_V6": {
+          "sum": 792.41,
+          "count": 56
+        }
+      },
+      "rule_events": [
+        {
+          "time": "2026-03-19T18:31:56.865+05:30",
+          "event": "passed",
+          "equity": 5317.566,
+          "balance": 5317.566,
+          "midnight_equity": 5026.89,
+          "peak": 5317.566
+        }
+      ],
+      "native_candidate_reconciliation": null
+    },
+    "2026_eval_ai": {
+      "phase": "evaluation",
+      "start": "2026-01-01",
+      "end_exclusive": "2026-11-30",
+      "trades": 79,
+      "net": 1296.2239999999088,
+      "pf": 1.9138171215222137,
+      "win_rate": 51.89873417721519,
+      "max_equity_drawdown_pct": 3.9462320480722695,
+      "calmar": 4.866589042039852,
+      "net_without_best": 1108.241999999909,
+      "net_without_top_three": 877.3259999999141,
+      "status": "passed",
+      "stop_or_pass_time": "2026-03-19T13:35:40.561+05:30",
+      "payout": 0.0,
+      "payouts": [],
+      "deductions": 0.0,
+      "ending_balance": 5155.159999999982,
+      "by_strategy": {
+        "ASIAN_RANGE_FILTERED_V6": {
+          "sum": 456.17,
+          "count": 30
+        },
+        "LONDON_MOMENTUM_TIGHT_V6": {
+          "sum": 840.05,
+          "count": 49
+        }
+      },
+      "rule_events": [
+        {
+          "time": "2026-03-19T13:35:40.561+05:30",
+          "event": "passed",
+          "equity": 5155.16,
+          "balance": 5155.16,
+          "midnight_equity": 5052.466,
+          "peak": 5155.16
+        }
+      ],
+      "native_candidate_reconciliation": {
+        "decisions": 86,
+        "unexpected_retained_signals": 0,
+        "retained_candidates": 86,
+        "model_vetoes": 7,
+        "new_candidates_chosen": 0,
+        "new_fills": 0
+      }
+    },
+    "2026_funded_rules": {
+      "phase": "funded",
+      "start": "2026-03-20",
+      "end_exclusive": "2026-11-30",
+      "trades": 68,
+      "net": 440.25599999996234,
+      "pf": 1.7379490910065214,
+      "win_rate": 51.470588235294116,
+      "max_equity_drawdown_pct": 3.5496394358146,
+      "calmar": 3.6195893424853685,
+      "net_without_best": 380.4609999999633,
+      "net_without_top_three": 292.4179999999635,
+      "status": "active",
+      "stop_or_pass_time": null,
+      "payout": 100.0,
+      "payouts": [
+        {
+          "time": "2026-10-19T21:21:46.388+05:30",
+          "gross": 111.12,
+          "modeled_cash": 100.0
+        }
+      ],
+      "deductions": 0.0,
+      "ending_balance": 5329.135999999968,
+      "by_strategy": {
+        "ASIAN_RANGE_FILTERED_V6": {
+          "sum": 160.92,
+          "count": 25
+        },
+        "LONDON_MOMENTUM_TIGHT_V6": {
+          "sum": 279.33,
+          "count": 43
+        }
+      },
+      "rule_events": [],
+      "native_candidate_reconciliation": null
+    },
+    "2026_funded_ai": {
+      "phase": "funded",
+      "start": "2026-03-20",
+      "end_exclusive": "2026-11-30",
+      "trades": 62,
+      "net": 451.28999999996597,
+      "pf": 1.8522720834575634,
+      "win_rate": 53.2258064516129,
+      "max_equity_drawdown_pct": 3.2283808569330543,
+      "calmar": 4.081370420062115,
+      "net_without_best": 391.4949999999669,
+      "net_without_top_three": 303.45199999996714,
+      "status": "active",
+      "stop_or_pass_time": null,
+      "payout": 100.0,
+      "payouts": [
+        {
+          "time": "2026-10-13T07:02:02.813+05:30",
+          "gross": 111.12,
+          "modeled_cash": 100.0
+        }
+      ],
+      "deductions": 0.0,
+      "ending_balance": 5340.169999999971,
+      "by_strategy": {
+        "ASIAN_RANGE_FILTERED_V6": {
+          "sum": 160.92,
+          "count": 25
+        },
+        "LONDON_MOMENTUM_TIGHT_V6": {
+          "sum": 290.37,
+          "count": 37
+        }
+      },
+      "rule_events": [],
+      "native_candidate_reconciliation": {
+        "decisions": 71,
+        "unexpected_retained_signals": 0,
+        "retained_candidates": 71,
+        "model_vetoes": 6,
+        "new_candidates_chosen": 0,
+        "new_fills": 0
+      }
+    },
+    "nov_fresh_eval_rules": {
+      "phase": "evaluation",
+      "start": "2026-11-01",
+      "end_exclusive": "2026-11-30",
+      "trades": 9,
+      "net": 254.0639999999959,
+      "pf": 3.303641375308218,
+      "win_rate": 66.66666666666666,
+      "max_equity_drawdown_pct": 2.2653225364071794,
+      "calmar": 38.265827803686214,
+      "net_without_best": 166.5679999999961,
+      "net_without_top_three": 39.27199999999638,
+      "status": "passed",
+      "stop_or_pass_time": "2026-11-25T17:29:15.966+05:30",
+      "payout": 0.0,
+      "payouts": [],
+      "deductions": 0.0,
+      "ending_balance": 5166.567999999998,
+      "by_strategy": {
+        "ASIAN_RANGE_FILTERED_V6": {
+          "sum": 31.42,
+          "count": 4
+        },
+        "LONDON_MOMENTUM_TIGHT_V6": {
+          "sum": 222.64,
+          "count": 5
+        }
+      },
+      "rule_events": [
+        {
+          "time": "2026-11-25T17:29:15.966+05:30",
+          "event": "passed",
+          "equity": 5166.568,
+          "balance": 5166.568,
+          "midnight_equity": 5101.286,
+          "peak": 5177.276
+        }
+      ],
+      "native_candidate_reconciliation": null
+    },
+    "nov_fresh_eval_ai": {
+      "phase": "evaluation",
+      "start": "2026-11-01",
+      "end_exclusive": "2026-11-30",
+      "trades": 9,
+      "net": 254.0639999999959,
+      "pf": 3.303641375308218,
+      "win_rate": 66.66666666666666,
+      "max_equity_drawdown_pct": 2.2653225364071794,
+      "calmar": 38.265827803686214,
+      "net_without_best": 166.5679999999961,
+      "net_without_top_three": 39.27199999999638,
+      "status": "passed",
+      "stop_or_pass_time": "2026-11-25T17:29:15.966+05:30",
+      "payout": 0.0,
+      "payouts": [],
+      "deductions": 0.0,
+      "ending_balance": 5166.567999999998,
+      "by_strategy": {
+        "ASIAN_RANGE_FILTERED_V6": {
+          "sum": 31.42,
+          "count": 4
+        },
+        "LONDON_MOMENTUM_TIGHT_V6": {
+          "sum": 222.64,
+          "count": 5
+        }
+      },
+      "rule_events": [
+        {
+          "time": "2026-11-25T17:29:15.966+05:30",
+          "event": "passed",
+          "equity": 5166.568,
+          "balance": 5166.568,
+          "midnight_equity": 5101.286,
+          "peak": 5177.276
+        }
+      ],
+      "native_candidate_reconciliation": {
+        "decisions": 9,
+        "unexpected_retained_signals": 0,
+        "retained_candidates": 9,
+        "model_vetoes": 0,
+        "new_candidates_chosen": 0,
+        "new_fills": 0
+      }
+    },
+    "ablation_rules_filtered": {
+      "phase": "funded",
+      "start": "2026-03-20",
+      "end_exclusive": "2026-11-30",
+      "trades": 25,
+      "net": 160.9239999999836,
+      "pf": 1.7267882466645754,
+      "win_rate": 56.00000000000001,
+      "max_equity_drawdown_pct": 1.0361995851199433,
+      "calmar": 4.08950174601133,
+      "net_without_best": 128.28299999998367,
+      "net_without_top_three": 66.11999999998531,
+      "status": "inactivity_breach",
+      "stop_or_pass_time": "2026-10-23T12:45:00.015+05:30",
+      "payout": 0.0,
+      "payouts": [],
+      "deductions": 0.0,
+      "ending_balance": 5119.206999999987,
+      "by_strategy": {
+        "ASIAN_RANGE_FILTERED_V6": {
+          "sum": 160.92,
+          "count": 25
+        }
+      },
+      "rule_events": [
+        {
+          "time": "2026-10-23T12:45:00.015+05:30",
+          "event": "inactivity_breach",
+          "equity": 5119.207,
+          "balance": 5119.207,
+          "midnight_equity": 5119.207,
+          "peak": 5127.512
+        }
+      ],
+      "native_candidate_reconciliation": null
+    },
+    "ablation_rules_london": {
+      "phase": "funded",
+      "start": "2026-03-20",
+      "end_exclusive": "2026-11-30",
+      "trades": 45,
+      "net": 338.8179999999787,
+      "pf": 1.9030908160435773,
+      "win_rate": 51.11111111111111,
+      "max_equity_drawdown_pct": 3.335102801954301,
+      "calmar": 2.9523968833019487,
+      "net_without_best": 279.0229999999797,
+      "net_without_top_three": 190.97999999997987,
+      "status": "active",
+      "stop_or_pass_time": null,
+      "payout": 100.0,
+      "payouts": [
+        {
+          "time": "2026-11-25T19:10:41.49+05:30",
+          "gross": 111.12,
+          "modeled_cash": 100.0
+        }
+      ],
+      "deductions": 0.0,
+      "ending_balance": 5227.697999999982,
+      "by_strategy": {
+        "LONDON_MOMENTUM_TIGHT_V6": {
+          "sum": 338.82,
+          "count": 45
+        }
+      },
+      "rule_events": [],
+      "native_candidate_reconciliation": null
+    },
+    "ablation_ai_filtered": {
+      "phase": "funded",
+      "start": "2026-03-20",
+      "end_exclusive": "2026-11-30",
+      "trades": 25,
+      "net": 160.9239999999836,
+      "pf": 1.7267882466645754,
+      "win_rate": 56.00000000000001,
+      "max_equity_drawdown_pct": 1.0361995851199433,
+      "calmar": 4.08950174601133,
+      "net_without_best": 128.28299999998367,
+      "net_without_top_three": 66.11999999998531,
+      "status": "inactivity_breach",
+      "stop_or_pass_time": "2026-10-23T12:45:00.015+05:30",
+      "payout": 0.0,
+      "payouts": [],
+      "deductions": 0.0,
+      "ending_balance": 5119.206999999987,
+      "by_strategy": {
+        "ASIAN_RANGE_FILTERED_V6": {
+          "sum": 160.92,
+          "count": 25
+        }
+      },
+      "rule_events": [
+        {
+          "time": "2026-10-23T12:45:00.015+05:30",
+          "event": "inactivity_breach",
+          "equity": 5119.207,
+          "balance": 5119.207,
+          "midnight_equity": 5119.207,
+          "peak": 5127.512
+        }
+      ],
+      "native_candidate_reconciliation": {
+        "decisions": 71,
+        "unexpected_retained_signals": 0,
+        "retained_candidates": 71,
+        "model_vetoes": 46,
+        "new_candidates_chosen": 0,
+        "new_fills": 0
+      }
+    },
+    "ablation_ai_london": {
+      "phase": "funded",
+      "start": "2026-03-20",
+      "end_exclusive": "2026-11-30",
+      "trades": 39,
+      "net": 349.85199999998247,
+      "pf": 2.1355291857082506,
+      "win_rate": 53.84615384615385,
+      "max_equity_drawdown_pct": 3.0117920733433836,
+      "calmar": 3.377348922537875,
+      "net_without_best": 290.0569999999834,
+      "net_without_top_three": 202.0139999999836,
+      "status": "active",
+      "stop_or_pass_time": null,
+      "payout": 100.0,
+      "payouts": [
+        {
+          "time": "2026-11-19T21:05:21.494+05:30",
+          "gross": 111.12,
+          "modeled_cash": 100.0
+        }
+      ],
+      "deductions": 0.0,
+      "ending_balance": 5238.731999999985,
+      "by_strategy": {
+        "LONDON_MOMENTUM_TIGHT_V6": {
+          "sum": 349.85,
+          "count": 39
+        }
+      },
+      "rule_events": [],
+      "native_candidate_reconciliation": {
+        "decisions": 71,
+        "unexpected_retained_signals": 0,
+        "retained_candidates": 71,
+        "model_vetoes": 31,
+        "new_candidates_chosen": 0,
+        "new_fills": 0
+      }
+    }
+  },
+  "monte_carlo": {
+    "2023_eval": {
+      "start": "2023-01-01",
+      "end_exclusive": "2024-01-01",
+      "matched_net": [
+        -122.8579999999913,
+        -35.17999999999418
+      ],
+      "actual_delta": 87.67799999999713,
+      "range_95": [
+        -13.324300000003388,
+        186.29419999999618
+      ],
+      "share_positive_delta": 0.9572,
+      "trades_no_overnight_carry_in": true
+    },
+    "2024_funded": {
+      "start": "2024-05-03",
+      "end_exclusive": "2025-01-01",
+      "matched_net": [
+        -125.46849999999924,
+        -115.29849999999854
+      ],
+      "actual_delta": 10.170000000000698,
+      "range_95": [
+        -62.55224999999948,
+        82.5430749999972
+      ],
+      "share_positive_delta": 0.6218,
+      "trades_no_overnight_carry_in": true
+    },
+    "2025_funded": {
+      "start": "2025-06-03",
+      "end_exclusive": "2026-01-01",
+      "matched_net": [
+        287.02849999999097,
+        322.51049999999657
+      ],
+      "actual_delta": 35.4820000000056,
+      "range_95": [
+        -54.33819999999684,
+        126.10382500000526
+      ],
+      "share_positive_delta": 0.7844,
+      "trades_no_overnight_carry_in": true
+    },
+    "2026_funded": {
+      "start": "2026-03-20",
+      "end_exclusive": "2026-11-30",
+      "matched_net": [
+        440.25599999996234,
+        451.2899999999659
+      ],
+      "actual_delta": 11.034000000003573,
+      "range_95": [
+        -100.50199999999741,
+        113.26715000000489
+      ],
+      "share_positive_delta": 0.5981,
+      "trades_no_overnight_carry_in": true
+    },
+    "November_fresh": {
+      "start": "2026-11-01",
+      "end_exclusive": "2026-11-30",
+      "matched_net": [
+        254.06399999999587,
+        254.06399999999587
+      ],
+      "actual_delta": 0.0,
+      "range_95": [
+        0.0,
+        0.0
+      ],
+      "share_positive_delta": 0.0,
+      "trades_no_overnight_carry_in": true
+    }
+  },
+  "november_carry": {
+    "rules": {
+      "trades": 9,
+      "net": 127.03199999999795,
+      "pf": 3.303641375308218,
+      "win_rate_pct": 66.66666666666666,
+      "payout": 0,
+      "by_strategy": {
+        "ASIAN_RANGE_FILTERED_V6": {
+          "sum": 15.71,
+          "count": 4
+        },
+        "LONDON_MOMENTUM_TIGHT_V6": {
+          "sum": 111.32,
+          "count": 5
+        }
+      }
+    },
+    "ai": {
+      "trades": 9,
+      "net": 127.03199999999795,
+      "pf": 3.303641375308218,
+      "win_rate_pct": 66.66666666666666,
+      "payout": 0,
+      "by_strategy": {
+        "ASIAN_RANGE_FILTERED_V6": {
+          "sum": 15.71,
+          "count": 4
+        },
+        "LONDON_MOMENTUM_TIGHT_V6": {
+          "sum": 111.32,
+          "count": 5
+        }
+      }
+    }
+  },
+  "november_fresh_funded": {
+    "rules": {
+      "trades": 0,
+      "wins": 0,
+      "win_rate_pct": null,
+      "net": 0.0,
+      "pf": null,
+      "gross_profit": 0.0,
+      "gross_loss": 0.0,
+      "average_win": null,
+      "average_loss": null,
+      "expectancy": null,
+      "worst_trade": null,
+      "net_without_best": 0.0,
+      "sortino": null,
+      "name": "RetainedAiResearch_2026_portfolio_funded_control_mask5_phase_split_NovemberFunded",
+      "phase": "funded",
+      "start": "2026-11-26T05:30:00+05:30",
+      "end_exclusive": "2026-11-30T05:30:00+05:30",
+      "unrestricted": {
+        "status": "active",
+        "time": null,
+        "entries": 0,
+        "closes": 0,
+        "balance": 5000.0,
+        "equity": 5000.0,
+        "minimum_equity": 5000.0,
+        "first_trade": null,
+        "payout_anchor": 5000.0,
+        "next_payout_window": null,
+        "max_equity_drawdown_usd": 0.0,
+        "max_equity_drawdown_pct": 0.0,
+        "max_floating_loss": 0.0,
+        "max_used_margin_to_equity": 0.0,
+        "overnight_resets": 0,
+        "peak_equity": 5000.0,
+        "rule_events": [],
+        "protector_strikes": 0,
+        "qualifying_days": 0,
+        "deductions": 0.0,
+        "modeled_payouts": [],
+        "modeled_cash_received": 0.0
+      },
+      "atlas": {
+        "status": "active",
+        "time": null,
+        "entries": 0,
+        "closes": 0,
+        "balance": 5000.0,
+        "equity": 5000.0,
+        "minimum_equity": 5000.0,
+        "first_trade": null,
+        "payout_anchor": 5000.0,
+        "next_payout_window": "2026-12-10T05:30:00+05:30",
+        "max_equity_drawdown_usd": 0.0,
+        "max_equity_drawdown_pct": 0.0,
+        "max_floating_loss": 0.0,
+        "max_used_margin_to_equity": 0.0,
+        "overnight_resets": 0,
+        "peak_equity": 5000.0,
+        "rule_events": [],
+        "protector_strikes": 0,
+        "qualifying_days": 0,
+        "deductions": 0.0,
+        "modeled_payouts": [],
+        "modeled_cash_received": 0.0
+      },
+      "news_coverage": "Selected USD releases only; historical Atlas all-currency restrictions unverified.",
+      "payout_assumption": "Request USD 100 cash while flat, normal 90% split (50% after first Protector), immediate settlement and verified KYC assumed; no real payments.",
+      "native_net": 0.0,
+      "selection": null,
+      "next_funded_start": null,
+      "payout_schedule": "Optional Access weekly add-on scenario, first 14 days and then every 7.",
+      "by_strategy": {}
+    },
+    "ai": {
+      "trades": 0,
+      "wins": 0,
+      "win_rate_pct": null,
+      "net": 0.0,
+      "pf": null,
+      "gross_profit": 0.0,
+      "gross_loss": 0.0,
+      "average_win": null,
+      "average_loss": null,
+      "expectancy": null,
+      "worst_trade": null,
+      "net_without_best": 0.0,
+      "sortino": null,
+      "name": "RetainedStructureResearch_2026_portfolio_funded_enhanced_mask5_phase_split_NovemberFunded",
+      "phase": "funded",
+      "start": "2026-11-26T05:30:00+05:30",
+      "end_exclusive": "2026-11-30T05:30:00+05:30",
+      "unrestricted": {
+        "status": "active",
+        "time": null,
+        "entries": 0,
+        "closes": 0,
+        "balance": 5000.0,
+        "equity": 5000.0,
+        "minimum_equity": 5000.0,
+        "first_trade": null,
+        "payout_anchor": 5000.0,
+        "next_payout_window": null,
+        "max_equity_drawdown_usd": 0.0,
+        "max_equity_drawdown_pct": 0.0,
+        "max_floating_loss": 0.0,
+        "max_used_margin_to_equity": 0.0,
+        "overnight_resets": 0,
+        "peak_equity": 5000.0,
+        "rule_events": [],
+        "protector_strikes": 0,
+        "qualifying_days": 0,
+        "deductions": 0.0,
+        "modeled_payouts": [],
+        "modeled_cash_received": 0.0
+      },
+      "atlas": {
+        "status": "active",
+        "time": null,
+        "entries": 0,
+        "closes": 0,
+        "balance": 5000.0,
+        "equity": 5000.0,
+        "minimum_equity": 5000.0,
+        "first_trade": null,
+        "payout_anchor": 5000.0,
+        "next_payout_window": "2026-12-10T05:30:00+05:30",
+        "max_equity_drawdown_usd": 0.0,
+        "max_equity_drawdown_pct": 0.0,
+        "max_floating_loss": 0.0,
+        "max_used_margin_to_equity": 0.0,
+        "overnight_resets": 0,
+        "peak_equity": 5000.0,
+        "rule_events": [],
+        "protector_strikes": 0,
+        "qualifying_days": 0,
+        "deductions": 0.0,
+        "modeled_payouts": [],
+        "modeled_cash_received": 0.0
+      },
+      "news_coverage": "Selected USD releases only; historical Atlas all-currency restrictions unverified.",
+      "payout_assumption": "Request USD 100 cash while flat, normal 90% split (50% after first Protector), immediate settlement and verified KYC assumed; no real payments.",
+      "native_net": 0.0,
+      "selection": {
+        "decisions": 0,
+        "unexpected_retained_signals": 0,
+        "retained_candidates": 0,
+        "model_vetoes": 0,
+        "new_candidates_chosen": 0,
+        "new_fills": 0
+      },
+      "next_funded_start": null,
+      "payout_schedule": "Optional Access weekly add-on scenario, first 14 days and then every 7.",
+      "by_strategy": {}
+    }
+  }
+}

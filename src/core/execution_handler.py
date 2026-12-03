@@ -4,7 +4,7 @@ ExecutionHandler -- THE GATEKEEPER.
 No hardcoded trade limits. Unlimited wins, protected losses.
   - Daily drawdown cap (via RiskManager) is the ONLY hard limit
   - Pyramiding: adds to winners at 0.5x ATR profit (max 3 concurrent, 2 per side)
-  - 3x retry logic on order_send failures
+  - Retry only explicitly rejected price requests
   - All timestamps logged in IST
 
 PRODUCTION UPGRADES (2026-09-25):
@@ -14,12 +14,14 @@ PRODUCTION UPGRADES (2026-09-25):
 """
 
 import os
+import math
 import time as _time
 import logging
 import MetaTrader5 as _mt5
 from typing import Any, Optional, List
 from datetime import datetime, timezone, timedelta
 from dataclasses import dataclass
+from src.core import ops
 
 mt5: Any = _mt5
 log = logging.getLogger(__name__)
@@ -40,6 +42,13 @@ MAX_TOTAL_VOLUME = 0.06
 
 ORDER_RETRY_COUNT = 3
 ORDER_RETRY_DELAY_MS = 500
+# MetaTrader server return codes. Only explicit price rejections can be retried.
+RETRYABLE_PRICE_REJECTIONS = frozenset({10004, 10020, 10021})
+FINAL_ENTRY_REJECTIONS = frozenset({
+    10006, 10007, 10013, 10014, 10015, 10016, 10017, 10018, 10019, 10022, 10024,
+    10026, 10027, 10029, 10030, 10032, 10033, 10034, 10035, 10040, 10042, 10043,
+    10044, 10045, 10046,
+})
 
 # DEPRECATED: Replaced by SizingLadder (2026-09-25)
 # This value is no longer used. Position sizing now comes from sizing_ladder.get_sizing(balance).
@@ -87,6 +96,8 @@ class ExecutionHandler:
         """
         self.symbol = symbol
         self.risk_manager = risk_manager
+        self.unreconciled_order = False
+        self._order_halt: Optional[dict] = None
         
         # Import PreTradeVeto and SizingLadder
         from src.core.pre_trade_veto import get_veto
@@ -126,6 +137,16 @@ class ExecutionHandler:
     # Order execution with retry
     # ------------------------------------------------------------------
 
+    def _entries_blocked(self) -> bool:
+        if ops.measure_only() or ops.halt_status() is not None:
+            return True
+        if self.unreconciled_order:
+            if self._order_halt is None or not ops.permanent_halt_was_cleared(self._order_halt):
+                return True
+            self.unreconciled_order = False
+            self._order_halt = None
+        return False
+
     def send_order(
         self,
         signal: int,
@@ -139,7 +160,7 @@ class ExecutionHandler:
         session: str = "",
         is_pyramid: bool = False,
     ) -> Optional[TradeRecord]:
-        """Execute a market order on MT5 with 3x retry logic.
+        """Execute a market order on MT5 with bounded retries for price rejections.
 
         PRODUCTION UPGRADES (2026-09-25):
           1. SizingLadder: lot_size parameter is IGNORED; size comes from balance
@@ -153,14 +174,21 @@ class ExecutionHandler:
           - Macro override visibility (strict short stops)
           - News blackout (if enabled)
         """
-        # Get current account info
+        if self._entries_blocked():
+            return None
+
+        # Get current account info and verified symbol exposure.
         account = mt5.account_info()
         if account is None:
             log.error("Failed to get account info")
             return None
         
         balance = account.balance
-        open_positions = self.get_open_positions()
+        open_positions = mt5.positions_get(symbol=self.symbol)
+        if open_positions is None:
+            log.error("[%s] Order blocked: MT5 could not verify exposure", strategy_name)
+            return None
+        own_positions = [p for p in open_positions if p.magic in self.own_magics]
         
         # SIZING LADDER: Get position size from balance (ignores lot_size parameter)
         try:
@@ -206,7 +234,7 @@ class ExecutionHandler:
             signal_direction=signal_direction,
             balance=balance,
             open_positions=open_positions,
-            own_positions=self.get_own_positions(),
+            own_positions=own_positions,
             strategy_name=strategy_name,
             risk_manager=risk_manager,
             sizing_ladder=self.sizing_ladder,
@@ -221,7 +249,7 @@ class ExecutionHandler:
         log.info(f"[{strategy_name}] PreTradeVeto: {veto_decision.reason}")
         
         # Legacy checks (now redundant with PreTradeVeto, but kept for safety)
-        if not self.can_open_new_position():
+        if len(own_positions) >= MAX_CONCURRENT_POSITIONS:
             log.warning(
                 f"[{strategy_name}] BLOCKED: Max {MAX_CONCURRENT_POSITIONS} "
                 f"concurrent positions. Wait for one to close."
@@ -239,7 +267,7 @@ class ExecutionHandler:
             print(f"[{_ist_now()}] BLOCKED: exposure cap reached")
             return None
 
-        if self.get_same_direction_count(is_buy) >= MAX_SAME_DIRECTION_POSITIONS:
+        if sum(1 for position in own_positions if position.type == signal) >= MAX_SAME_DIRECTION_POSITIONS:
             log.warning(
                 f"[{strategy_name}] BLOCKED: Max {MAX_SAME_DIRECTION_POSITIONS} "
                 f"same-direction positions reached."
@@ -250,16 +278,16 @@ class ExecutionHandler:
         direction = "BUY" if is_buy else "SELL"
         label = f"PYRAMID {direction}" if is_pyramid else direction
 
-        positions_before = self.count_open_positions()
-
         # Retry logic: 3 attempts with 500ms delay.
         for attempt in range(1, ORDER_RETRY_COUNT + 1):
             # HIGH-6: refresh the price on every attempt. Resubmitting the same
             # stale price after a requote can only fail again, or fill somewhere
             # the caller never intended.
             tick = mt5.symbol_info_tick(self.symbol)
-            if tick is not None:
-                price = tick.ask if is_buy else tick.bid
+            if tick is None or not all(math.isfinite(p) and p > 0 for p in (tick.bid, tick.ask)) or tick.bid > tick.ask:
+                log.warning("[%s] Order blocked: MT5 quote unavailable or invalid", strategy_name)
+                return None
+            price = tick.ask if is_buy else tick.bid
 
             request = {
                 "action": mt5.TRADE_ACTION_DEAL,
@@ -276,32 +304,37 @@ class ExecutionHandler:
                 "type_filling": mt5.ORDER_FILLING_IOC,
             }
 
-            res = mt5.order_send(request)
-
-            if res is None:
-                # HIGH-6: None means "no reply", NOT "no fill". The server may
-                # have accepted the order. Retrying blindly here is how one
-                # signal becomes two positions. Check before retrying.
-                log.error(
-                    f"[{strategy_name}] order_send returned None "
-                    f"(attempt {attempt}/{ORDER_RETRY_COUNT}) -- outcome unknown, verifying"
+            if self._entries_blocked():
+                return None
+            try:
+                res = mt5.order_send(request)
+            except Exception:
+                log.exception("[%s] MT5 raised during order submission", strategy_name)
+                res = None
+            retcode = getattr(res, "retcode", None)
+            if not isinstance(retcode, int) or (
+                retcode != mt5.TRADE_RETCODE_DONE
+                and retcode not in RETRYABLE_PRICE_REJECTIONS
+                and retcode not in FINAL_ENTRY_REJECTIONS
+            ):
+                self.unreconciled_order = True
+                self._order_halt = ops.set_halt(
+                    f"MT5 entry outcome needs reconciliation for {strategy_name} ({self.symbol}, "
+                    f"magic {magic}, retcode {retcode}, order {getattr(res, 'order', 0)})",
+                    "mt5_order_outcome",
+                    record_new_cause=True,
                 )
-                _time.sleep(ORDER_RETRY_DELAY_MS / 1000.0)
-                if self.count_open_positions() > positions_before:
-                    log.warning(
-                        f"[{strategy_name}] order DID fill despite the null reply. "
-                        f"Not retrying."
-                    )
-                    print(f"[{_ist_now()}] RECOVERED: {strategy_name} filled after null reply")
-                    return None
-                continue
+                return None
 
-            if res.retcode == mt5.TRADE_RETCODE_DONE:
+            if retcode == mt5.TRADE_RETCODE_DONE:
+                fill_price = getattr(res, "price", 0)
+                if not isinstance(fill_price, (int, float)) or fill_price <= 0 or not math.isfinite(fill_price):
+                    fill_price = price
                 record = TradeRecord(
                     ticket=res.order,
                     strategy=strategy_name,
                     direction=label,
-                    price=price,
+                    price=fill_price,
                     sl=sl,
                     tp=tp,
                     atr=atr,
@@ -311,27 +344,29 @@ class ExecutionHandler:
                 )
 
                 # Keep flat string for logs
-                log_msg = f"[{strategy_name}] {label} @ {price:.3f} | SL: {sl:.3f} | TP: {tp:.3f} | ATR: {atr:.3f} | Session: {session} | Lots: {lot_size:.2f} | Open: {self.count_open_positions()}/{max_concurrent}"
+                log_msg = f"[{strategy_name}] {label} @ {fill_price:.3f} | SL: {sl:.3f} | TP: {tp:.3f} | ATR: {atr:.3f} | Session: {session} | Lots: {lot_size:.2f} | Open: {self.count_open_positions()}/{max_concurrent}"
                 log.info(log_msg)
                 print(f"[{_ist_now()}] >> {log_msg}")
                 
                 from src.core import trade_alerts
-                trade_alerts.entry(strategy_name, is_buy, lot_size, getattr(res, "price", 0) or price,
+                trade_alerts.entry(strategy_name, is_buy, lot_size, fill_price,
                                    sl, tp, res.order, self.symbol)
                 return record
 
             else:
                 log.error(
                     f"[{strategy_name}] Order FAILED (attempt {attempt}/{ORDER_RETRY_COUNT}): "
-                    f"{res.comment} (code {res.retcode})"
+                    f"{res.comment} (code {retcode})"
                 )
+                if retcode not in RETRYABLE_PRICE_REJECTIONS:
+                    break
                 if attempt < ORDER_RETRY_COUNT:
                     _time.sleep(ORDER_RETRY_DELAY_MS / 1000.0)
 
-        print(f"[{_ist_now()}] FAILED: {strategy_name} after {ORDER_RETRY_COUNT} retries")
+        print(f"[{_ist_now()}] FAILED: {strategy_name} after {attempt} attempt(s)")
         from src.core import alerts
         alerts.send(f"Order rejected by MT5: {strategy_name}", alerts.WARN,
-                    context={"tries": ORDER_RETRY_COUNT},
+                    context={"tries": attempt},
                     action="Nothing if it is a one-off. If it repeats, check MT5 'Algo Trading' is on.")
         return None
 

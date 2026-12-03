@@ -30,6 +30,45 @@ def run(equity=111.15, **kw):
     return d, s
 
 
+def test_enabled_news_gate_blocks_when_calendar_check_raises(monkeypatch):
+    from src.core import news_filter
+    from src.core.pre_trade_veto import PreTradeVeto
+
+    def unavailable(**kwargs):
+        raise OSError("calendar unavailable")
+
+    monkeypatch.setattr(news_filter, "ENABLE_NEWS_FILTER", True)
+    monkeypatch.setattr(news_filter, "is_near_news_event", unavailable)
+    result = PreTradeVeto()._check_news_blackout()
+    assert not result.allow
+    assert result.reason == "News filter unavailable"
+
+
+@pytest.mark.parametrize("payload", [
+    "{",
+    "[]",
+    '{"2026-11-23": [{"name": "NFP", "utc_time": "26:30"}]}',
+    '{"2026-11-23": [{"utc_time": "13:30"}]}',
+])
+def test_enabled_news_gate_blocks_on_invalid_override_even_after_display_lookup(monkeypatch, tmp_path, payload):
+    from src.core import news_filter
+    from src.core.pre_trade_veto import PreTradeVeto
+
+    calendar = tmp_path / "news_calendar.json"
+    calendar.write_text(payload, encoding="utf-8")
+    monkeypatch.setattr(news_filter, "NEWS_CALENDAR_PATH", str(calendar))
+    monkeypatch.setattr(news_filter, "_calendar_cache", None)
+    monkeypatch.setattr(news_filter, "ENABLE_NEWS_FILTER", True)
+    assert news_filter.is_near_news_event(NOW) == (False, "")
+
+    result = PreTradeVeto()._check_news_blackout()
+    assert not result.allow
+    assert result.reason == "News filter unavailable"
+
+    calendar.write_text("{}", encoding="utf-8")
+    assert news_filter.is_near_news_event(NOW, strict=True) == (False, "")
+
+
 def test_default_context_keeps_hard_halts(monkeypatch):
     fake_mt5(monkeypatch, 0)                                   # a demo account, but NOT the live loop (e.g. a backtest)
     monkeypatch.setattr(rr, "LIVE_CONTEXT", False)

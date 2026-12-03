@@ -33,6 +33,10 @@ def known_news():
 
 class Account:
     verify_protector_from_quotes = True
+    first_payout_days = 28
+    recurring_payout_days = 14
+    payout_cash = 100.0
+    gross_for_standard_payout = 111.11
     def __init__(self, phase, start, news):
         self.phase = phase
         self.start = self.last_entry = start
@@ -54,7 +58,7 @@ class Account:
         self.cycle = defaultdict(float)
         self.lifetime = defaultdict(float)
         self.payouts = []
-        self.wait_until = self.start + 28*DAY if phase=="funded" else None
+        self.wait_until = self.start + self.first_payout_days*DAY if phase=="funded" else None
         self.events = []
         self.last_bid_ask = None
         self.final_equity = 5000.
@@ -174,18 +178,18 @@ class Account:
         if pd.Timestamp(ms,unit="ms",tz="UTC").weekday()>=5:
             return
         profit=sum(self.cycle.values())
-        gross=200. if self.strikes else 111.11
+        gross=2*self.payout_cash if self.strikes else self.gross_for_standard_payout
         if (self.cash-self.profit_anchor < gross or profit<gross
                 or self.qualifying_days()<3
                 or max(self.lifetime.values(),default=0.)>.2*profit):
             return
-        self.payouts.append(dict(time=utc(ms),gross=gross,modeled_cash=100.))
-        self.cash_paid+=100.
+        self.payouts.append(dict(time=utc(ms),gross=gross,modeled_cash=self.payout_cash))
+        self.cash_paid+=self.payout_cash
         self.cash-=gross
         self.peak=self.profit_anchor=self.cash
         self.anchor-=gross/.97
         self.cycle.clear()
-        self.wait_until=ms+14*DAY
+        self.wait_until=ms+self.recurring_payout_days*DAY
 
     def qualifying_days(self):
         threshold = .005 * self.profit_anchor

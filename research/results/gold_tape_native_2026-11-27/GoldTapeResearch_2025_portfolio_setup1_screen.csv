@@ -1,0 +1,2 @@
+setup,stop_atr,missing_bars,raw_signals,spread_vetoes,news_vetoes,risk_vetoes,order_rejects,fills_001,fills_002
+1,1.5,2,66,0,0,0,0,6,60

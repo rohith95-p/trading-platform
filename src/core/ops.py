@@ -20,6 +20,7 @@ import threading
 import time
 import urllib.request
 from datetime import datetime, timezone
+from pathlib import Path
 from typing import Any, Dict, Optional
 
 log = logging.getLogger(__name__)
@@ -36,22 +37,31 @@ _commit_cache: Optional[str] = None
 
 # ---------------------------------------------------------------- halt latch
 def set_halt(reason: str, source: str = "unknown", notify: bool = True,
-             expires_utc: Optional[datetime] = None) -> None:
-    """Latch a halt. Idempotent: an existing latch is never overwritten (first cause is kept).
+             expires_utc: Optional[datetime] = None, *,
+             record_new_cause: bool = False) -> Optional[Dict[str, Any]]:
+    """Latch a halt. A permanent halt supersedes a temporary halt and keeps its cause.
 
     expires_utc: the latch clears itself at that instant (owner 2026-10-30: an Atlas stop caused only by the
     daily-loss limit resumes at the next Atlas day). Without it, only `halt clear` removes the latch.
+    A permanent halt with record_new_cause records both causes if a halt already exists.
+    Return the record written by this call, or None if it was not written.
     """
     try:
-        if os.path.exists(HALT_FILE):
-            return
+        current = halt_status()
+        if current is not None and (expires_utc is not None
+                                    or (not current.get("expires_utc") and not record_new_cause)):
+            return None
         os.makedirs(os.path.dirname(HALT_FILE), exist_ok=True)
         rec = {"reason": str(reason), "source": source, "set_at_utc": datetime.now(timezone.utc).isoformat()}
         if expires_utc is not None:
             rec["expires_utc"] = expires_utc.astimezone(timezone.utc).isoformat()
+        if current is not None:
+            rec["previous_halt"] = current
         tmp = HALT_FILE + ".tmp"
         with open(tmp, "w", encoding="utf-8") as f:
             json.dump(rec, f)
+            f.flush()
+            os.fsync(f.fileno())
         os.replace(tmp, HALT_FILE)
         log.error(f"HALT LATCHED ({source}): {reason}. Clear with: python -m scripts.halt clear --note \"...\"")
         if notify:                                     # tell the owner (a halt used to be log-only: 2026-10-21)
@@ -63,8 +73,10 @@ def set_halt(reason: str, source: str = "unknown", notify: bool = True,
                                    'clear --note "checked"')
             except Exception:
                 pass
+        return rec
     except OSError as e:                               # never raise from a safety path
         log.error(f"could not write halt latch: {e}")
+        return None
 
 
 def halt_status() -> Optional[Dict[str, Any]]:
@@ -107,13 +119,34 @@ def clear_halt(note: str) -> bool:
 
 def _archive_latch(st: Dict[str, Any], note: str) -> None:
     try:
-        archive = HALT_FILE.replace(".json", f".cleared_{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}.json")
-        with open(archive, "w", encoding="utf-8") as f:
+        latch = Path(HALT_FILE)
+        cleared_at = datetime.now(timezone.utc)
+        archive = latch.with_name(f"{latch.stem}.cleared_{cleared_at:%Y%m%dT%H%M%S%fZ}.json")
+        with archive.open("w", encoding="utf-8") as f:
             json.dump({"cleared_latch": st, "operator_note": note,
-                       "cleared_at_utc": datetime.now(timezone.utc).isoformat()}, f)
+                       "cleared_at_utc": cleared_at.isoformat()}, f)
+            f.flush()
+            os.fsync(f.fileno())
         os.remove(HALT_FILE)
     except OSError as e:
         raise RuntimeError(f"could not clear halt latch: {e}")
+
+
+def permanent_halt_was_cleared(record: Dict[str, Any]) -> bool:
+    """Match the operator clear archive for this specific permanent halt."""
+    if record.get("expires_utc"):
+        return False
+    latch = Path(HALT_FILE)
+    for path in latch.parent.glob(f"{latch.stem}.cleared_*.json"):
+        try:
+            archive = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if isinstance(archive, dict) and archive.get("cleared_latch") == record:
+            note = archive.get("operator_note")
+            if isinstance(note, str) and note.strip():
+                return True
+    return False
 
 
 # ---------------------------------------------------------------- measurement-only

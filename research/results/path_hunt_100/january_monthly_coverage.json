@@ -1,0 +1,66 @@
+{
+  "2025_MixedAdaptive_100": {
+    "status": "active",
+    "cash_by_month": {
+      "2025-10": 100.0
+    },
+    "qualified_months": 0,
+    "months": 12,
+    "dd": 3.356592133030531
+  },
+  "2025_MixedAdaptive_200": {
+    "status": "active",
+    "cash_by_month": {
+      "2025-10": 200.0
+    },
+    "qualified_months": 1,
+    "months": 12,
+    "dd": 3.426844883472081
+  },
+  "2025_NewInefficientCountermoveMixed_100": {
+    "status": "active",
+    "cash_by_month": {},
+    "qualified_months": 0,
+    "months": 12,
+    "dd": 3.3339714002466283
+  },
+  "2025_NewInefficientCountermoveMixed_200": {
+    "status": "active",
+    "cash_by_month": {},
+    "qualified_months": 0,
+    "months": 12,
+    "dd": 3.3339714002466283
+  },
+  "2026_MixedAdaptive_100": {
+    "status": "active",
+    "cash_by_month": {
+      "2026-09": 100.0
+    },
+    "qualified_months": 0,
+    "months": 10,
+    "dd": 4.485234870559928
+  },
+  "2026_MixedAdaptive_200": {
+    "status": "active",
+    "cash_by_month": {
+      "2026-09": 200.0
+    },
+    "qualified_months": 1,
+    "months": 10,
+    "dd": 4.485234870559928
+  },
+  "2026_NewInefficientCountermoveMixed_100": {
+    "status": "active",
+    "cash_by_month": {},
+    "qualified_months": 0,
+    "months": 10,
+    "dd": 4.484700332983942
+  },
+  "2026_NewInefficientCountermoveMixed_200": {
+    "status": "active",
+    "cash_by_month": {},
+    "qualified_months": 0,
+    "months": 10,
+    "dd": 4.484700332983942
+  }
+}

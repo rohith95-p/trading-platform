@@ -1,0 +1,50 @@
+{
+  "2025": {
+    "portfolios": [
+      "RetainedStructureResearch_2025_portfolio_funded_combined_mask5_phase_split_ClosedSleeveSwitchJan_deals",
+      "RetainedStructureResearch_2025_portfolio_funded_combined_mask5_phase_split_FrozenForecastH2Jan_deals",
+      "RetainedStructureResearch_2025_portfolio_funded_combined_mask5_phase_split_FrozenForecastH4Jan_deals",
+      "RetainedStructureResearch_2025_portfolio_funded_combined_mask5_phase_split_FrozenForecastH8Jan_deals",
+      "RetainedStructureResearch_2025_portfolio_funded_combined_mask5_phase_split_LowerQuartilePairJan_deals",
+      "RetainedStructureResearch_2025_portfolio_funded_combined_mask5_phase_split_MixedAdaptiveJanFunded_deals",
+      "RetainedStructureResearch_2025_portfolio_funded_combined_mask5_phase_split_NewInefficientCountermoveMixedJanFunded_deals"
+    ],
+    "hindsight_monthly": {
+      "2025-01-01": 95.43,
+      "2025-02-01": 72.51,
+      "2025-03-01": 98.45,
+      "2025-04-01": 223.58,
+      "2025-05-01": 207.69,
+      "2025-06-01": 214.11,
+      "2025-07-01": 132.5,
+      "2025-08-01": 64.04,
+      "2025-09-01": 165.37,
+      "2025-10-01": 463.91,
+      "2025-11-01": 181.31,
+      "2025-12-01": 202.22
+    }
+  },
+  "2026": {
+    "portfolios": [
+      "RetainedStructureResearch_2026_portfolio_funded_combined_mask5_phase_split_ClosedSleeveSwitchJan_deals",
+      "RetainedStructureResearch_2026_portfolio_funded_combined_mask5_phase_split_FrozenForecastH2Jan_deals",
+      "RetainedStructureResearch_2026_portfolio_funded_combined_mask5_phase_split_FrozenForecastH4Jan_deals",
+      "RetainedStructureResearch_2026_portfolio_funded_combined_mask5_phase_split_FrozenForecastH8Jan_deals",
+      "RetainedStructureResearch_2026_portfolio_funded_combined_mask5_phase_split_LowerQuartilePairJan_deals",
+      "RetainedStructureResearch_2026_portfolio_funded_combined_mask5_phase_split_MixedAdaptiveJanFunded_deals",
+      "RetainedStructureResearch_2026_portfolio_funded_combined_mask5_phase_split_NewInefficientCountermoveMixedJanFunded_deals"
+    ],
+    "hindsight_monthly": {
+      "2026-01-01": 220.32,
+      "2026-02-01": 249.33,
+      "2026-03-01": 59.79,
+      "2026-04-01": 244.91,
+      "2026-05-01": 326.16,
+      "2026-06-01": 285.65,
+      "2026-07-01": 285.11,
+      "2026-08-01": 299.21,
+      "2026-09-01": 352.16,
+      "2026-10-01": 228.93
+    }
+  }
+}

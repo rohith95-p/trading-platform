@@ -1,0 +1,8 @@
+{
+  "raw_signals": 81,
+  "buy": 43,
+  "sell": 38,
+  "executable_proxy": 67,
+  "raw_max_gap_days": 28.71875,
+  "proxy_max_gap_days": 28.71875
+}

@@ -1,0 +1,9 @@
+# SAR and market-structure chart parity
+
+The reference is the user's OANDA:XAUUSD 15-minute TradingView chart. Use November 23–27, 2026 UTC and closed candles only. Compare entries on the timestamp of the marked candle. Any eventual execution would begin on the next tradable quote, outside this comparison.
+
+This local implementation uses the publicly described [200 EMA and ADX filtering](https://www.tradingview.com/script/GfKSH0GJ-200-EMA-Filtered-Parabolic-SAR/), TradingView's [documented Wilder SAR](https://www.tradingview.com/support/solutions/43000502597-parabolic-sar-sar/) with parameters 0.02/0.02/0.20, and ADX(14) at least 20. The entry triggers on a closed-bar change in SAR direction. Require the close above EMA200 for a long, below for a short. The official protected script may apply different entry or reset conditions.
+
+For the state filter, reproduce the published [BigBeluga market-structure concept](https://my.tradingview.com/script/EdtttXPC-Market-Structure-Trend-Matrix-BigBeluga/). Confirm each swing only after 10 bars on each side. Set bullish or bearish state when close crosses the most recent confirmed high or low. Use this state as an entry filter and apply no visual targets or trailing line. Begin with 1,200 closed warm-up bars. Compare stand-alone entry markers and combined entry markers separately.
+
+Parity requires matching candle timestamps, direction and feed, with no missing or extra entries and a complete reference for all closed bars in the test window. If indicator export is unavailable, record direct chart observations and compare only the observations available, clearly identified as a spot check. Exness-only outputs are diagnostics and cannot establish parity with OANDA. Do not tune using the parity week. No longer strategy test or deployment until the owner’s parity gate passes.

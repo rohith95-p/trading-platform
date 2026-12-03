@@ -15,7 +15,8 @@ from scripts.research.luna_six_month_audit import read_report
 
 NAMES = {"portfolio":"retained_portfolio", "filtered":"AsianRangeFilteredV6",
          "breakout":"AsianBreakoutV6","london":"LondonMomentumTightV6"}
-MAGIC = {7311:"ASIAN_BREAKOUT_V6",7320:"ASIAN_RANGE_FILTERED_V6",7324:"LONDON_MOMENTUM_TIGHT_V6"}
+MAGIC = {7311:"ASIAN_BREAKOUT_V6",7320:"ASIAN_RANGE_FILTERED_V6",7324:"LONDON_MOMENTUM_TIGHT_V6",
+         7331:"STRUCTURE_BREAK_RETEST",7332:"STRUCTURE_FAILED_BREAK"}
 
 
 class NativeAccount(Account):

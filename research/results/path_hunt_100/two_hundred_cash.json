@@ -1,0 +1,525 @@
+{
+  "2025_AbsorptionIdle": {
+    "start": "2025-05-16T00:00:00+00:00",
+    "end": "2026-01-01T00:00:00+00:00",
+    "status": "active",
+    "payouts": [
+      {
+        "time": "2025-10-02T10:23:37.778000+00:00",
+        "gross": 222.23,
+        "modeled_cash": 200.0
+      }
+    ],
+    "net": 457.36149999997076,
+    "pf": 1.3739885962308214,
+    "dd": 3.4196618384323036,
+    "fees_included": false,
+    "max_calendar_gap_days": 3.74,
+    "months_observed": 8,
+    "payout_months": [
+      "2025-10"
+    ]
+  },
+  "2025_DropNarrow": {
+    "start": "2025-06-13T00:00:00+00:00",
+    "end": "2026-01-01T00:00:00+00:00",
+    "status": "active",
+    "payouts": [],
+    "net": 93.21499999997874,
+    "pf": 1.107110806223811,
+    "dd": 3.287294076677058,
+    "fees_included": false,
+    "max_calendar_gap_days": 4.18,
+    "months_observed": 7,
+    "payout_months": []
+  },
+  "2025_FixedTwoB35": {
+    "start": "2025-06-03T00:00:00+00:00",
+    "end": "2026-01-01T00:00:00+00:00",
+    "status": "active",
+    "payouts": [
+      {
+        "time": "2025-07-29T08:19:41.826000+00:00",
+        "gross": 222.23,
+        "modeled_cash": 200.0
+      }
+    ],
+    "net": 144.16599999995685,
+    "pf": 1.0801996005763022,
+    "dd": 5.529413758648688,
+    "fees_included": false,
+    "max_calendar_gap_days": 14.99,
+    "months_observed": 7,
+    "payout_months": [
+      "2025-07"
+    ]
+  },
+  "2025_FixedTwoB65": {
+    "start": "2025-06-09T00:00:00+00:00",
+    "end": "2026-01-01T00:00:00+00:00",
+    "status": "trailing_breach",
+    "payouts": [
+      {
+        "time": "2025-10-28T14:26:00.281000+00:00",
+        "gross": 222.23,
+        "modeled_cash": 200.0
+      }
+    ],
+    "net": 778.1569999999389,
+    "pf": 1.3437247117358408,
+    "dd": 6.000659171257204,
+    "fees_included": false,
+    "max_calendar_gap_days": 3.74,
+    "months_observed": 7,
+    "payout_months": [
+      "2025-10"
+    ]
+  },
+  "2025_H076": {
+    "start": "2025-06-10T00:00:00+00:00",
+    "end": "2026-01-01T00:00:00+00:00",
+    "status": "active",
+    "payouts": [],
+    "net": 52.5459999999763,
+    "pf": 1.0589816003807162,
+    "dd": 3.8447924249359486,
+    "fees_included": false,
+    "max_calendar_gap_days": 4.27,
+    "months_observed": 7,
+    "payout_months": []
+  },
+  "2025_JumpConfirm": {
+    "start": "2025-06-05T00:00:00+00:00",
+    "end": "2026-01-01T00:00:00+00:00",
+    "status": "active",
+    "payouts": [],
+    "net": 147.29599999998877,
+    "pf": 1.4450742868192954,
+    "dd": 1.522630312009871,
+    "fees_included": false,
+    "max_calendar_gap_days": 14.94,
+    "months_observed": 7,
+    "payout_months": []
+  },
+  "2025_MixedAdaptive": {
+    "start": "2025-05-15T00:00:00+00:00",
+    "end": "2026-01-01T00:00:00+00:00",
+    "status": "active",
+    "payouts": [
+      {
+        "time": "2025-10-08T16:11:28.590000+00:00",
+        "gross": 222.23,
+        "modeled_cash": 200.0
+      }
+    ],
+    "net": 441.49749999997107,
+    "pf": 1.356774882259552,
+    "dd": 3.429889897029495,
+    "fees_included": false,
+    "max_calendar_gap_days": 3.74,
+    "months_observed": 8,
+    "payout_months": [
+      "2025-10"
+    ]
+  },
+  "2025_MixedCappedTwo": {
+    "start": "2025-05-15T00:00:00+00:00",
+    "end": "2026-01-01T00:00:00+00:00",
+    "status": "active",
+    "payouts": [
+      {
+        "time": "2025-07-28T12:39:46.131000+00:00",
+        "gross": 222.23,
+        "modeled_cash": 200.0
+      }
+    ],
+    "net": 477.36549999995754,
+    "pf": 1.2490878987963967,
+    "dd": 4.266773952093747,
+    "fees_included": false,
+    "max_calendar_gap_days": 3.74,
+    "months_observed": 8,
+    "payout_months": [
+      "2025-07"
+    ]
+  },
+  "2025_MixedIdleDay": {
+    "start": "2025-04-22T00:00:00+00:00",
+    "end": "2026-01-01T00:00:00+00:00",
+    "status": "active",
+    "payouts": [
+      {
+        "time": "2025-10-09T16:34:57.821000+00:00",
+        "gross": 222.23,
+        "modeled_cash": 200.0
+      }
+    ],
+    "net": 429.59249999997894,
+    "pf": 1.400620058023751,
+    "dd": 4.377576770671691,
+    "fees_included": false,
+    "max_calendar_gap_days": 5.21,
+    "months_observed": 9,
+    "payout_months": [
+      "2025-10"
+    ]
+  },
+  "2025_MixedLate": {
+    "start": "2025-05-09T00:00:00+00:00",
+    "end": "2026-01-01T00:00:00+00:00",
+    "status": "active",
+    "payouts": [
+      {
+        "time": "2025-11-07T15:46:32.203000+00:00",
+        "gross": 222.23,
+        "modeled_cash": 200.0
+      }
+    ],
+    "net": 261.12849999997115,
+    "pf": 1.1985390610149904,
+    "dd": 4.107503129831262,
+    "fees_included": false,
+    "max_calendar_gap_days": 5.21,
+    "months_observed": 8,
+    "payout_months": [
+      "2025-11"
+    ]
+  },
+  "2025_MonthlyEqualRisk": {
+    "start": "2025-07-03T00:00:00+00:00",
+    "end": "2026-01-01T00:00:00+00:00",
+    "status": "active",
+    "payouts": [],
+    "net": -83.3170000000191,
+    "pf": 0.8898385200914203,
+    "dd": 3.304097892345152,
+    "fees_included": false,
+    "max_calendar_gap_days": 4.18,
+    "months_observed": 6,
+    "payout_months": []
+  },
+  "2025_SecondAdaptive": {
+    "start": "2025-07-03T00:00:00+00:00",
+    "end": "2026-01-01T00:00:00+00:00",
+    "status": "active",
+    "payouts": [],
+    "net": -16.784000000023713,
+    "pf": 0.9803718174662952,
+    "dd": 3.7976284472854815,
+    "fees_included": false,
+    "max_calendar_gap_days": 4.18,
+    "months_observed": 6,
+    "payout_months": []
+  },
+  "2025_SecondAgree": {
+    "start": "2025-05-07T00:00:00+00:00",
+    "end": "2026-01-01T00:00:00+00:00",
+    "status": "active",
+    "payouts": [],
+    "net": 194.45299999998048,
+    "pf": 1.298844444990843,
+    "dd": 1.9690772994244692,
+    "fees_included": false,
+    "max_calendar_gap_days": 6.82,
+    "months_observed": 8,
+    "payout_months": []
+  },
+  "2025_SecondAny": {
+    "start": "2025-05-22T00:00:00+00:00",
+    "end": "2026-01-01T00:00:00+00:00",
+    "status": "active",
+    "payouts": [],
+    "net": -24.227000000024795,
+    "pf": 0.9760456484295508,
+    "dd": 3.9923436576482034,
+    "fees_included": false,
+    "max_calendar_gap_days": 3.08,
+    "months_observed": 8,
+    "payout_months": []
+  },
+  "2025_SpreadRecoveryIdle": {
+    "start": "2025-05-15T00:00:00+00:00",
+    "end": "2026-01-01T00:00:00+00:00",
+    "status": "active",
+    "payouts": [
+      {
+        "time": "2025-10-08T16:11:28.590000+00:00",
+        "gross": 222.23,
+        "modeled_cash": 200.0
+      }
+    ],
+    "net": 441.49749999997107,
+    "pf": 1.356774882259552,
+    "dd": 3.429889897029495,
+    "fees_included": false,
+    "max_calendar_gap_days": 3.74,
+    "months_observed": 8,
+    "payout_months": [
+      "2025-10"
+    ]
+  },
+  "2025_WeeklyWeighted": {
+    "start": "2025-10-08T00:00:00+00:00",
+    "end": "2026-01-01T00:00:00+00:00",
+    "status": "active",
+    "payouts": [],
+    "net": -20.282000000024812,
+    "pf": 0.9580661034680459,
+    "dd": 2.449753019816504,
+    "fees_included": false,
+    "max_calendar_gap_days": 8.03,
+    "months_observed": 3,
+    "payout_months": []
+  },
+  "2026_AbsorptionIdle": {
+    "start": "2026-03-20T00:00:00+00:00",
+    "end": "2026-11-01T00:00:00+00:00",
+    "status": "active",
+    "payouts": [
+      {
+        "time": "2026-09-25T10:08:34.113000+00:00",
+        "gross": 222.23,
+        "modeled_cash": 200.0
+      }
+    ],
+    "net": 481.2069999998961,
+    "pf": 1.27735002020146,
+    "dd": 3.38738239669094,
+    "fees_included": false,
+    "max_calendar_gap_days": 5.38,
+    "months_observed": 8,
+    "payout_months": [
+      "2026-09"
+    ]
+  },
+  "2026_DropNarrow": {
+    "start": "2026-05-11T00:00:00+00:00",
+    "end": "2026-11-01T00:00:00+00:00",
+    "status": "active",
+    "payouts": [],
+    "net": 200.08299999994014,
+    "pf": 1.19171061406259,
+    "dd": 2.3968900943014915,
+    "fees_included": false,
+    "max_calendar_gap_days": 3.28,
+    "months_observed": 6,
+    "payout_months": []
+  },
+  "2026_FixedTwoB35": {
+    "start": "2026-07-30T00:00:00+00:00",
+    "end": "2026-11-01T00:00:00+00:00",
+    "status": "active",
+    "payouts": [],
+    "net": 271.5179999999479,
+    "pf": 1.3670928176256874,
+    "dd": 3.859441396640198,
+    "fees_included": false,
+    "max_calendar_gap_days": 7.16,
+    "months_observed": 4,
+    "payout_months": []
+  },
+  "2026_FixedTwoB65": {
+    "start": "2026-05-15T00:00:00+00:00",
+    "end": "2026-11-01T00:00:00+00:00",
+    "status": "active",
+    "payouts": [],
+    "net": 746.7899999998449,
+    "pf": 1.2935329132312532,
+    "dd": 4.530720153575025,
+    "fees_included": false,
+    "max_calendar_gap_days": 3.28,
+    "months_observed": 6,
+    "payout_months": []
+  },
+  "2026_H039": {
+    "start": "2026-07-16T00:00:00+00:00",
+    "end": "2026-11-01T00:00:00+00:00",
+    "status": "active",
+    "payouts": [],
+    "net": 114.81999999997137,
+    "pf": 1.201555994017511,
+    "dd": 4.03219057142935,
+    "fees_included": false,
+    "max_calendar_gap_days": 5.0,
+    "months_observed": 4,
+    "payout_months": []
+  },
+  "2026_H051": {
+    "start": "2026-04-13T00:00:00+00:00",
+    "end": "2026-11-01T00:00:00+00:00",
+    "status": "active",
+    "payouts": [],
+    "net": 61.92699999997517,
+    "pf": 1.1382968982743253,
+    "dd": 2.93487854316521,
+    "fees_included": false,
+    "max_calendar_gap_days": 21.95,
+    "months_observed": 7,
+    "payout_months": []
+  },
+  "2026_H076": {
+    "start": "2026-04-22T00:00:00+00:00",
+    "end": "2026-11-01T00:00:00+00:00",
+    "status": "active",
+    "payouts": [
+      {
+        "time": "2026-07-15T15:20:36.354000+00:00",
+        "gross": 222.23,
+        "modeled_cash": 200.0
+      }
+    ],
+    "net": 359.26999999992796,
+    "pf": 1.3494997349104876,
+    "dd": 5.10529331606331,
+    "fees_included": false,
+    "max_calendar_gap_days": 4.87,
+    "months_observed": 7,
+    "payout_months": [
+      "2026-07"
+    ]
+  },
+  "2026_MixedAdaptive": {
+    "start": "2026-03-20T00:00:00+00:00",
+    "end": "2026-11-01T00:00:00+00:00",
+    "status": "active",
+    "payouts": [
+      {
+        "time": "2026-09-25T10:08:34.113000+00:00",
+        "gross": 222.23,
+        "modeled_cash": 200.0
+      }
+    ],
+    "net": 478.3579999998959,
+    "pf": 1.2752559748564483,
+    "dd": 3.4442358863058526,
+    "fees_included": false,
+    "max_calendar_gap_days": 5.38,
+    "months_observed": 8,
+    "payout_months": [
+      "2026-09"
+    ]
+  },
+  "2026_MixedCappedTwo": {
+    "start": "2026-03-20T00:00:00+00:00",
+    "end": "2026-11-01T00:00:00+00:00",
+    "status": "active",
+    "payouts": [
+      {
+        "time": "2026-09-25T10:08:34.113000+00:00",
+        "gross": 222.23,
+        "modeled_cash": 200.0
+      }
+    ],
+    "net": 486.15499999986343,
+    "pf": 1.2128822777271082,
+    "dd": 3.932327450287395,
+    "fees_included": false,
+    "max_calendar_gap_days": 5.38,
+    "months_observed": 8,
+    "payout_months": [
+      "2026-09"
+    ]
+  },
+  "2026_MixedIdleDay": {
+    "start": "2026-03-20T00:00:00+00:00",
+    "end": "2026-11-01T00:00:00+00:00",
+    "status": "trailing_breach",
+    "payouts": [],
+    "net": 251.2959999999114,
+    "pf": 1.1762048805250895,
+    "dd": 6.000492326865654,
+    "fees_included": false,
+    "max_calendar_gap_days": 10.51,
+    "months_observed": 8,
+    "payout_months": []
+  },
+  "2026_MixedLate": {
+    "start": "2026-03-20T00:00:00+00:00",
+    "end": "2026-11-01T00:00:00+00:00",
+    "status": "active",
+    "payouts": [
+      {
+        "time": "2026-09-15T13:52:11.126000+00:00",
+        "gross": 222.23,
+        "modeled_cash": 200.0
+      }
+    ],
+    "net": 570.2559999998904,
+    "pf": 1.339632373041882,
+    "dd": 4.399961560565313,
+    "fees_included": false,
+    "max_calendar_gap_days": 10.51,
+    "months_observed": 8,
+    "payout_months": [
+      "2026-09"
+    ]
+  },
+  "2026_MonthlyEqualRisk": {
+    "start": "2026-04-28T00:00:00+00:00",
+    "end": "2026-11-01T00:00:00+00:00",
+    "status": "active",
+    "payouts": [],
+    "net": 76.21999999994121,
+    "pf": 1.076762944305007,
+    "dd": 3.2728255634166934,
+    "fees_included": false,
+    "max_calendar_gap_days": 3.28,
+    "months_observed": 7,
+    "payout_months": []
+  },
+  "2026_SecondAdaptive": {
+    "start": "2026-04-28T00:00:00+00:00",
+    "end": "2026-11-01T00:00:00+00:00",
+    "status": "active",
+    "payouts": [
+      {
+        "time": "2026-08-25T13:47:37.836000+00:00",
+        "gross": 222.23,
+        "modeled_cash": 200.0
+      }
+    ],
+    "net": 262.9599999999365,
+    "pf": 1.2359879888071954,
+    "dd": 2.3739859220089907,
+    "fees_included": false,
+    "max_calendar_gap_days": 3.28,
+    "months_observed": 7,
+    "payout_months": [
+      "2026-08"
+    ]
+  },
+  "2026_SecondAgree": {
+    "start": "2026-07-13T00:00:00+00:00",
+    "end": "2026-11-01T00:00:00+00:00",
+    "status": "active",
+    "payouts": [],
+    "net": -27.965000000027533,
+    "pf": 0.9447259919277481,
+    "dd": 2.7698773934968237,
+    "fees_included": false,
+    "max_calendar_gap_days": 6.09,
+    "months_observed": 4,
+    "payout_months": []
+  },
+  "2026_SpreadRecoveryIdle": {
+    "start": "2026-03-20T00:00:00+00:00",
+    "end": "2026-11-01T00:00:00+00:00",
+    "status": "active",
+    "payouts": [
+      {
+        "time": "2026-09-25T10:08:34.113000+00:00",
+        "gross": 222.23,
+        "modeled_cash": 200.0
+      }
+    ],
+    "net": 478.3579999998959,
+    "pf": 1.2752559748564483,
+    "dd": 3.4442358863058526,
+    "fees_included": false,
+    "max_calendar_gap_days": 5.38,
+    "months_observed": 8,
+    "payout_months": [
+      "2026-09"
+    ]
+  }
+}
